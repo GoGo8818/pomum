@@ -1,6 +1,6 @@
 {
   "company": {
-    "legalName": "SMILGO AS",
+    "legalName": "Pomim AS",
     "orgNumber": "938 462 585",
     "address": "Holmendammen terrasse 34, 0773 Oslo",
     "email": "hei@pomum.no",
@@ -8,8 +8,8 @@
   },
   "shop": {
     "expectedShipping": "november 2026",
-    "shippingKr": 79,
-    "freeShippingFromKr": 500,
+    "shippingKr": 55,
+    "freeShippingFromKr": 622,
     "vatRegistered": false,
     "paymentsOpen": true,
     "paymentsClosedMessage": "Bestilling åpner om noen dager. Send oss en e-post, så holder vi av varene til deg og gir beskjed så snart du kan betale.",
@@ -38,7 +38,7 @@
   },
   "about": {
     "eyebrow": "Om Pomum",
-    "title": "Det gode tar tid.",
+    "title": "Råvarer med lang historie",
     "lead": "Pomum er latin for frukt, og det er der granateplet har navnet sitt fra. Safran, granateple og pistasj er råvarer med lang historie. Hos oss får de en plass på kjøkkenbenken din.",
     "sections": [
       {
@@ -54,8 +54,8 @@
         "body": "Det siste vi la til, og det vi selv går tomme for først. Grønt, fløyelsmykt og med en rund, dyp nøttesmak. På ristet brød en søndag morgen, over vaniljeis, i en kake som skal imponere litt, eller rett fra skjeen når ingen ser."
       },
       {
-        "heading": "Samarbeidspartner: Raya",
-        "body": "Vi bestiller fra Raya, en fransk spesialbutikk med base i Lyon. De handler direkte med små produsenter og kooperativer, uten mellomledd, og smaker på hvert parti før det sendes. Alt er fra årets høst. Kort vei fra åker til kjøkken, og full oversikt over hvor varene kommer fra."
+        "heading": "Samarbeidspartner",
+        "body": "Vi samarbeider med en spesialbutikk med base i Lyon. De handler direkte med små produsenter og kooperativer, uten mellomledd, og smaker på hvert parti før det sendes. Alt er fra årets høst. Kort vei fra åker til kjøkken, og full oversikt over hvor varene kommer fra."
       },
       {
         "heading": "Slik jobber vi",
