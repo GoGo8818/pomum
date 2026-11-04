@@ -173,3 +173,21 @@ input:focus, textarea:focus { outline: 2px solid var(--saffron); outline-offset:
 .footer-grid a:hover { opacity: 1; }
 .footer-tag { font-family: var(--serif); font-style: italic; margin-top: 12px; opacity: .8; }
 .footer-legal { border-top: 1px solid rgba(246, 239, 228, .2); margin-top: 40px; padding-top: 20px; font-size: 13px; opacity: .7; }
+
+/* Smoother scrolling */
+html { scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Gentle reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
