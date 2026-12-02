@@ -43,7 +43,7 @@ export async function POST(req: Request) {
         "Takk for bestillingen hos Pomum",
         orderEmailHtml({
           heading: "Takk for bestillingen!",
-          intro: `Vi har mottatt betalingen din, og vi pakker bestillingen for hånd så snart vi kan. Du kan kansellere og få full refusjon frem til vi sender – svar på denne e-posten.`,
+          intro: `Vi har mottatt betalingen din, og vi pakker og sender bestillingen innen to arbeidsdager. Du kan kansellere og få full refusjon frem til vi sender – svar på denne e-posten.`,
           order,
           customer,
           method: "Kort",
