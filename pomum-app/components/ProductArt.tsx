@@ -30,7 +30,7 @@ export function ProductArt({ kind }: { kind: "saffron" | "molasses" }) {
     );
   }
   return (
-    <svg viewBox="0 0 400 400" className="product-art" role="img" aria-label="Flaske med granateplemelasse">
+    <svg viewBox="0 0 400 400" className="product-art" role="img" aria-label="Flaske med granateplesaus">
       <rect width="400" height="400" fill="var(--pistachio-soft)" />
       <circle cx="96" cy="300" r="14" fill="var(--saffron)" />
       <rect x="178" y="64" width="44" height="36" rx="6" fill="var(--espresso)" />
@@ -41,7 +41,7 @@ export function ProductArt({ kind }: { kind: "saffron" | "molasses" }) {
         Granateple
       </text>
       <text x="200" y="285" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="15" fill="var(--espresso)">
-        melasse
+        saus
       </text>
     </svg>
   );
