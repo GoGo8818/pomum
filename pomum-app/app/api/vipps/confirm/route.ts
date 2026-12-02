@@ -3,7 +3,6 @@ import { cookies } from "next/headers";
 import { getVippsPayment } from "@/lib/vipps";
 import { buildOrder, parseCustomer, orderEmailHtml } from "@/lib/order";
 import { sendEmail, shopEmail } from "@/lib/email";
-import { EXPECTED_SHIPPING } from "@/lib/config";
 
 // Kalles fra takk-siden når kunden kommer tilbake fra Vipps.
 // Sjekker status hos Vipps og sender ordrebekreftelse én gang.
@@ -25,9 +24,9 @@ export async function POST(req: Request) {
         if (order.totalOre === payment.amountOre) {
           await sendEmail(
             shopEmail(),
-            `Ny forhåndsbestilling (Vipps) – ${customer.name}`,
+            `Ny bestilling (Vipps) – ${customer.name}`,
             orderEmailHtml({
-              heading: "Ny forhåndsbestilling",
+              heading: "Ny bestilling",
               intro: "Beløpet er reservert i Vipps. Husk å trekke (capture) betalingen i Vipps-portalen når varen sendes.",
               order,
               customer,
@@ -37,10 +36,10 @@ export async function POST(req: Request) {
           );
           await sendEmail(
             customer.email,
-            "Takk for forhåndsbestillingen hos Pomum",
+            "Takk for bestillingen hos Pomum",
             orderEmailHtml({
               heading: "Takk for bestillingen!",
-              intro: `Beløpet er reservert i Vipps og trekkes først når vi sender pakken. Forventet sendt ${EXPECTED_SHIPPING}.`,
+              intro: `Beløpet er reservert i Vipps og trekkes først når vi sender pakken. Vi pakker bestillingen for hånd og sender den så snart vi kan.`,
               order,
               customer,
               method: "Vipps",
