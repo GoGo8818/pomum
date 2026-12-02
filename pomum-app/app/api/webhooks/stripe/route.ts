@@ -3,7 +3,6 @@ import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
 import { buildOrder, parseCustomer, orderEmailHtml } from "@/lib/order";
 import { sendEmail, shopEmail } from "@/lib/email";
-import { EXPECTED_SHIPPING } from "@/lib/config";
 
 // Stripe kaller denne når en kortbetaling er fullført.
 // Sett opp i Stripe: Developers → Webhooks → https://pomum.no/api/webhooks/stripe
@@ -29,9 +28,9 @@ export async function POST(req: Request) {
       const customer = parseCustomer({ ...m, email: session.customer_details?.email || session.customer_email });
       await sendEmail(
         shopEmail(),
-        `Ny forhåndsbestilling (kort) – ${customer.name}`,
+        `Ny bestilling (kort) – ${customer.name}`,
         orderEmailHtml({
-          heading: "Ny forhåndsbestilling",
+          heading: "Ny bestilling",
           intro: "Betalt med kort via Stripe.",
           order,
           customer,
@@ -41,10 +40,10 @@ export async function POST(req: Request) {
       );
       await sendEmail(
         customer.email,
-        "Takk for forhåndsbestillingen hos Pomum",
+        "Takk for bestillingen hos Pomum",
         orderEmailHtml({
           heading: "Takk for bestillingen!",
-          intro: `Vi har mottatt betalingen din. Forventet sendt ${EXPECTED_SHIPPING}. Du kan kansellere og få full refusjon frem til vi sender – svar på denne e-posten.`,
+          intro: `Vi har mottatt betalingen din, og vi pakker bestillingen for hånd så snart vi kan. Du kan kansellere og få full refusjon frem til vi sender – svar på denne e-posten.`,
           order,
           customer,
           method: "Kort",
