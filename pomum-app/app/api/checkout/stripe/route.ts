@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe";
 import { buildOrder, parseCustomer, orderSummaryText } from "@/lib/order";
-import { siteUrl, EXPECTED_SHIPPING, PAYMENTS_OPEN } from "@/lib/config";
+import { siteUrl, PAYMENTS_OPEN } from "@/lib/config";
 
 export async function POST(req: Request) {
   if (!PAYMENTS_OPEN) {
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
           currency: "nok",
           unit_amount: l.unitOre,
           product_data: {
-            name: `${l.name} ${l.size} (forhåndsbestilling)`,
+            name: `${l.name} ${l.size}`,
           },
         },
       })),
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
       ],
       custom_text: {
         submit: {
-          message: `Forhåndsbestilling. Forventet sendt ${EXPECTED_SHIPPING}. Du kan kansellere og få full refusjon frem til vi sender.`,
+          message: `Takk for bestillingen. Vi pakker den for hånd og sender den så snart vi kan.`,
         },
       },
       metadata: {
@@ -51,7 +51,7 @@ export async function POST(req: Request) {
         items: JSON.stringify(order.lines.map((l) => ({ slug: l.slug, qty: l.qty }))),
       },
       payment_intent_data: {
-        description: `Pomum forhåndsbestilling: ${orderSummaryText(order)}`.slice(0, 500),
+        description: `Pomum bestilling: ${orderSummaryText(order)}`.slice(0, 500),
       },
       success_url: `${base}/takk?metode=kort&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/kasse?avbrutt=1`,
