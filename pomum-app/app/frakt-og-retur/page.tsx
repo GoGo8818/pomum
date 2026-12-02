@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EXPECTED_SHIPPING, SHOP, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
+import { SHOP, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
 import { formatKr } from "@/lib/products";
 
 export const metadata: Metadata = { title: "Frakt og retur" };
@@ -18,11 +18,10 @@ export default function ShippingPage() {
         <li>Pakken sendes som brev eller pakke i postkassen når den får plass, ellers til nærmeste hentested.</li>
       </ul>
 
-      <h2>Forhåndsbestillinger</h2>
+      <h2>Når sender vi?</h2>
       <p>
-        Alle bestillinger nå er forhåndsbestillinger. Vi forventer å sende {EXPECTED_SHIPPING}. Blir det
-        forsinkelser, gir vi beskjed på e-post med ny dato. Du kan når som helst kansellere og få full refusjon,
-        frem til pakken er sendt.
+        Vi pakker hver bestilling for hånd og sender den så snart vi kan. Blir det forsinkelser, gir vi
+        beskjed på e-post. Du kan kansellere og få full refusjon frem til pakken er sendt.
       </p>
 
       <h2>Retur og angrerett</h2>
