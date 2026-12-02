@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { products, getProduct, formatKr } from "@/lib/products";
 import { ProductImage } from "@/components/ProductImage";
 import { AddToCart } from "@/components/AddToCart";
-import { EXPECTED_SHIPPING, VAT_REGISTERED, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
+import { VAT_REGISTERED, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,7 +31,6 @@ export default async function ProductPage({ params }: Props) {
         <p className="breadcrumb">
           <Link href="/produkter">Produkter</Link> / {product.name}
         </p>
-        <span className="pill">Forhåndsbestilling</span>
         <h1 style={{ marginTop: 16 }}>{product.name}</h1>
         <p className="muted" style={{ margin: 0 }}>{product.tagline} · {product.size}</p>
         <p className="pdp-price">{formatKr(product.priceOre)}</p>
@@ -41,8 +40,7 @@ export default async function ProductPage({ params }: Props) {
         <AddToCart slug={product.slug} />
 
         <div className="notice">
-          Dette er en forhåndsbestilling. Vi sender {EXPECTED_SHIPPING}, og du kan kansellere med full refusjon
-          helt frem til pakken er sendt.
+          Pakket for hånd og sendt så snart vi kan, med en liten hilsen fra oss i esken.
         </div>
 
         <div style={{ marginTop: 32 }}>
