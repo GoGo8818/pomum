@@ -23,7 +23,7 @@ export function ProductArt({ kind }: { kind: "saffron" | "molasses" }) {
           <circle cx="250" cy="244" r="4" />
         </g>
         <rect x="140" y="214" width="120" height="44" rx="6" fill="var(--cream)" />
-        <text x="200" y="242" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="18" fill="var(--espresso)">
+        <text x="200" y="242" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="18" fill="var(--espresso)">
           Safran
         </text>
       </svg>
@@ -37,10 +37,10 @@ export function ProductArt({ kind }: { kind: "saffron" | "molasses" }) {
       <path d="M182 100h36v46c34 14 50 40 50 76v104a20 20 0 0 1-20 20h-96a20 20 0 0 1-20-20V222c0-36 16-62 50-76Z" fill="var(--pomegranate)" />
       <path d="M150 230c0-30 14-50 36-62" stroke="#fff" strokeWidth="8" strokeLinecap="round" opacity=".3" fill="none" />
       <rect x="148" y="240" width="104" height="58" rx="6" fill="var(--cream)" />
-      <text x="200" y="266" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="15" fill="var(--espresso)">
+      <text x="200" y="266" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="15" fill="var(--espresso)">
         Granateple
       </text>
-      <text x="200" y="285" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="15" fill="var(--espresso)">
+      <text x="200" y="285" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="15" fill="var(--espresso)">
         melasse
       </text>
     </svg>
