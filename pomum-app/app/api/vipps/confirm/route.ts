@@ -39,7 +39,7 @@ export async function POST(req: Request) {
             "Takk for bestillingen hos Pomum",
             orderEmailHtml({
               heading: "Takk for bestillingen!",
-              intro: `Beløpet er reservert i Vipps og trekkes først når vi sender pakken. Vi pakker bestillingen for hånd og sender den så snart vi kan.`,
+              intro: `Beløpet er reservert i Vipps og trekkes først når vi sender pakken. Vi pakker bestillingen for hånd og sender den innen to arbeidsdager.`,
               order,
               customer,
               method: "Vipps",
