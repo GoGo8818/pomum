@@ -39,7 +39,7 @@ export async function POST(req: Request) {
       ],
       custom_text: {
         submit: {
-          message: `Takk for bestillingen. Vi pakker den for hånd og sender den så snart vi kan.`,
+          message: `Takk for bestillingen. Vi pakker den for hånd og sender den innen to arbeidsdager.`,
         },
       },
       metadata: {
