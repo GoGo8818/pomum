@@ -17,48 +17,48 @@
   },
   "home": {
     "eyebrow": "",
-    "title": "Små mengder. Store smaker.",
+    "title": "Smaken av det lille ekstra.",
     "lead": "Pomum er for deg som setter pris på de små detaljene som løfter et måltid. Safran, granateple og pistasj av høy kvalitet, valgt med omhu og hentet i små partier. Vi starter med noen få produkter vi står helt inne for, og tar oss tid til å gjøre hvert av dem riktig.",
-    "productsHeading": "Kolleksjon 01",
+    "productsHeading": "Kolleksjonen",
     "productsSubheading": "Gratis frakt på bestillinger over 750 kr.",
     "values": [
       {
-        "title": "Få ting, gjort skikkelig.",
+        "title": "Valgt med omhu",
         "text": "Vi selger bare det vi selv bruker hjemme, og vi vet hvor alt kommer fra."
       },
       {
-        "title": "Rent og ekte.",
+        "title": "Rent og ekte",
         "text": "Hele safrantråder, aldri pulver. Granateplesaus uten tilsatt sukker, bare granateplets egen sødme."
       },
       {
-        "title": "Laget for å stå fremme.",
+        "title": "Laget for å vises frem",
         "text": "Glass du vil vise frem, og enkle tips som gjør at de blir brukt."
       }
     ]
   },
   "about": {
     "eyebrow": "Om Pomum",
-    "title": "Råvarer med historie",
+    "title": "Smaker med tusen års historie",
     "lead": "Pomum er latin for frukt, og det er der granateplet har fått navnet sitt. Safran, granateple og pistasj har vært ettertraktet i tusenvis av år. Hos oss får de en plass på ditt kjøkken.",
     "sections": [
       {
-        "heading": "Hvem vi er",
+        "heading": "Fra vårt bord til ditt",
         "body": "Pomum begynte ved kjøkkenbordet hjemme i Oslo. Jeg heter Golara Heydari, og bak Pomum står familien min: røtter i Iran, føttene i Norge og en svakhet for mat noen har tatt seg tid til. De beste samtalene skjer rundt et slikt bord.\n\nJeg tror på det lille ekstra: noen tråder safran i risen, en skje granateplesaus over ostebrettet, et glass pistasjsmør du gleder deg til å åpne. Det er slike detaljer gjestene husker.\n\nVi er et lite selskap og vil forbli det i ånden: få varer, nære forhold til dem vi handler fra, og tid til å svare når du skriver til oss."
       },
       {
-        "heading": "Hvorfor vi startet",
+        "heading": "Hvorfor Pomum",
         "body": "Safran, granateple og pistasj har fulgt oss siden antikken, i greske myter, i kongelige hager og langs handelsveiene mellom øst og vest. Likevel er det vanskelig å vite hva man egentlig kjøper her hjemme. Safran selges som pulver uten opprinnelse, granateplesirup er ofte mest sukker, og i mye av det som kalles pistasjkrem er nøtten en bifigur.\n\nPomum er vårt svar: noen få produkter av høy kvalitet, med tydelig opprinnelse. Nye produkter kommer først når vi har funnet noe vi står helt inne for."
       },
       {
-        "heading": "Pistasjsmør",
+        "heading": "Pistasjsmør, grønt gull",
         "body": "Fløyelsmykt, dypt grønt og med en rund, intens nøttesmak. På ristet brød en søndag morgen, over vaniljeis, i en kake som skal imponere, eller rett fra skjeen når ingen ser."
       },
       {
-        "heading": "Hvor varene kommer fra",
+        "heading": "Fra åker til kjøkken",
         "body": "Vi samarbeider med en spesialbutikk i Lyon som handler direkte med små produsenter og kooperativer, uten mellomledd. Hvert parti smakes før det sendes, og alt er fra årets høst. Kort vei fra åker til kjøkken, og full oversikt over hvor varene kommer fra."
       },
       {
-        "heading": "Slik jobber vi",
+        "heading": "Vårt løfte",
         "body": "- Få produkter, valgt med omhu.\n- Små partier. Når det er tomt, er det tomt.\n- Tydelig opprinnelse og ingrediensliste på norsk.\n- Glass og etiketter som fortjener en plass på benken.\n- Enkle oppskrifter, så produktene faktisk blir brukt."
       },
       {
