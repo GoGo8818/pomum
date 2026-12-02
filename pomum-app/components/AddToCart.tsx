@@ -17,7 +17,7 @@ export function AddToCart({ slug, compact = false }: { slug: string; compact?: b
   if (compact) {
     return (
       <button className="btn btn-small" onClick={onAdd}>
-        {added ? "Lagt i kurven ✓" : "Forhåndsbestill"}
+        {added ? "Lagt i kurven ✓" : "Legg i kurven"}
       </button>
     );
   }
@@ -29,7 +29,7 @@ export function AddToCart({ slug, compact = false }: { slug: string; compact?: b
         <span aria-live="polite">{qty}</span>
         <button aria-label="Flere" onClick={() => setQty(Math.min(20, qty + 1))}>+</button>
       </div>
-      <button className="btn" onClick={onAdd}>Forhåndsbestill</button>
+      <button className="btn" onClick={onAdd}>Legg i kurven</button>
       {added && (
         <p className="added-note">
           Lagt i kurven. <Link href="/handlekurv">Gå til handlekurven →</Link>
