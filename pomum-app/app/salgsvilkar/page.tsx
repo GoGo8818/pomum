@@ -46,7 +46,7 @@ export default function TermsPage() {
 
       <h2>6. Levering</h2>
       <p>
-        Levering skjer når kjøper, eller hans eller hennes representant, har overtatt varen. Dersom leveringstiden ikke
+        Vi sender bestillingen innen to arbeidsdager. Levering skjer når kjøper, eller hans eller hennes representant, har overtatt varen. Dersom leveringstiden ikke
         kan overholdes, varsler vi kjøper med ny forventet dato. Kjøper kan da velge å heve kjøpet.
       </p>
 
