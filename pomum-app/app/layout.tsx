@@ -8,7 +8,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://pomum.no"),
   title: { default: "Pomum — Pure Yum", template: "%s · Pomum" },
-  description: "Råvarer med karakter for nordiske kjøkken. Forhåndsbestill safran, granateplesaus og pistasjsmør.",
+  description: "Råvarer med karakter for nordiske kjøkken. Safran, granateplesaus og pistasjsmør, valgt med omhu.",
   openGraph: { siteName: "Pomum", locale: "nb_NO", type: "website" },
 };
 
