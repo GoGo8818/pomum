@@ -7,7 +7,7 @@ export default function ContactPage() {
   return (
     <div className="wrap page narrow">
       <p className="eyebrow">Kontakt</p>
-      <h1>Si hei.</h1>
+      <h1>Vi hører gjerne fra deg.</h1>
       <p className="lead">
         Spørsmål om en bestilling, et produkt eller et samarbeid? Send oss en e-post, så svarer vi innen to
         virkedager.
