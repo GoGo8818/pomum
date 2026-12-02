@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: Props) {
         <AddToCart slug={product.slug} />
 
         <div className="notice">
-          Pakket for hånd og sendt så snart vi kan, med en liten hilsen fra oss i esken.
+          Pakket for hånd og sendt fra oss innen to arbeidsdager, med en liten hilsen i esken.
         </div>
 
         <div style={{ marginTop: 32 }}>
