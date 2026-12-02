@@ -122,7 +122,7 @@ export default function CheckoutPage() {
           </div>
 
           <div className="notice" style={{ marginTop: 8 }}>
-            <strong>Pakket for hånd.</strong> Med Vipps reserveres beløpet nå og trekkes
+            <strong>Sendes innen to arbeidsdager.</strong> Med Vipps reserveres beløpet nå og trekkes
             når pakken sendes. Med kort belastes du nå. Du kan kansellere med full refusjon frem til vi sender.
           </div>
 
