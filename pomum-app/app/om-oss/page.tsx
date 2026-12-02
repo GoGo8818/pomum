@@ -22,9 +22,9 @@ export default function AboutPage() {
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo-pure-yum.svg"
-            alt="Pomum – Pure Yum"
-            style={{ width: "100%", height: "auto", background: "#fff", borderRadius: 14 }}
+            src="/om-oss-merke.svg"
+            alt="Pomum – Det lille ekstra"
+            style={{ display: "block", width: "100%", maxWidth: 420, height: "auto", margin: "0 auto" }}
           />
         </div>
       </section>
