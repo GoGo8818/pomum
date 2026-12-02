@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { getProduct, formatKr } from "@/lib/products";
 import { Totals } from "@/components/OrderSummary";
-import { EXPECTED_SHIPPING, PAYMENTS_OPEN, SITE, SHOP } from "@/lib/config";
+import { PAYMENTS_OPEN, SITE, SHOP } from "@/lib/config";
 
 const empty = { name: "", email: "", phone: "", address: "", postcode: "", city: "" };
 
@@ -35,7 +35,7 @@ export default function CheckoutPage() {
   async function pay(method: "vipps" | "kort") {
     setError("");
     if (!accepted) {
-      setError("Bekreft at du har lest salgsvilkårene og at dette er en forhåndsbestilling.");
+      setError("Bekreft at du har lest salgsvilkårene.");
       return;
     }
     setBusy(method);
@@ -122,15 +122,14 @@ export default function CheckoutPage() {
           </div>
 
           <div className="notice" style={{ marginTop: 8 }}>
-            <strong>Forhåndsbestilling.</strong> Vi sender {EXPECTED_SHIPPING}. Med Vipps reserveres beløpet nå og trekkes
+            <strong>Pakket for hånd.</strong> Med Vipps reserveres beløpet nå og trekkes
             når pakken sendes. Med kort belastes du nå. Du kan kansellere med full refusjon frem til vi sender.
           </div>
 
           <label className="check">
             <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
             <span>
-              Jeg har lest <Link href="/salgsvilkar" target="_blank">salgsvilkårene</Link> og forstår at dette er en
-              forhåndsbestilling.
+              Jeg har lest <Link href="/salgsvilkar" target="_blank">salgsvilkårene</Link>.
             </span>
           </label>
 
