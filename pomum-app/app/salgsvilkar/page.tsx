@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SHOP, EXPECTED_SHIPPING, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
+import { SHOP, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
 import { formatKr } from "@/lib/products";
 
 export const metadata: Metadata = { title: "Salgsvilkår" };
@@ -31,10 +31,9 @@ export default function TermsPage() {
         gratis for bestillinger over {formatKr(FREE_SHIPPING_THRESHOLD_ORE)}. Fraktkostnaden vises i handlekurven før kjøpet bekreftes.
       </p>
 
-      <h2>4. Avtaleinngåelse og forhåndsbestilling</h2>
+      <h2>4. Avtaleinngåelse</h2>
       <p>
-        Avtalen er bindende for begge parter når kjøper har sendt bestillingen. Varene selges som
-        forhåndsbestilling, med forventet sending {EXPECTED_SHIPPING}. Kjøper kan kansellere bestillingen
+        Avtalen er bindende for begge parter når kjøper har sendt bestillingen. Kjøper kan kansellere bestillingen
         kostnadsfritt frem til varen er sendt.
       </p>
 
