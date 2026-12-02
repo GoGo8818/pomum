@@ -3,16 +3,16 @@
   --paper: #fbf7f0;
   --espresso: #2b1d16;
   --espresso-soft: #5c4a40;
-  --pomegranate: #b3243b;
+  --pomegranate: #6b1e32;
   --raspberry: #f23d74;
-  --saffron: #e3a72f;
+  --saffron: #e38a3e;
   --pistachio: #9db46a;
-  --pistachio-soft: #dfe7c9;
+  --pistachio-soft: #dde6c7;
   --blush: #f6d9d6;
   --line: rgba(43, 29, 22, 0.14);
   --vipps: #ff5b24;
-  --serif: "Fraunces", Georgia, serif;
-  --sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Jost", system-ui, -apple-system, sans-serif;
   --radius: 14px;
 }
 
