@@ -73,7 +73,7 @@ export function ThankYou({ method, vippsRef, cardPaid, expected }: {
       <p className="eyebrow">Bestilling mottatt</p>
       <h1>Tusen takk for bestillingen.</h1>
       <p className="lead" style={{ margin: "0 auto 24px" }}>
-        Du får en bekreftelse på e-post. Vi pakker den for hånd og sender den så snart vi kan
+        Du får en bekreftelse på e-post. Vi pakker den for hånd og sender den innen to arbeidsdager
         {method === "vipps" ? ", og beløpet trekkes først da." : "."}
       </p>
       <Link href="/om-oss" className="btn btn-ghost">Les historien vår</Link>
