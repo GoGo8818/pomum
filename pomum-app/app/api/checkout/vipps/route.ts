@@ -20,7 +20,7 @@ export async function POST(req: Request) {
       amountOre: order.totalOre,
       phone: customer.phone,
       returnUrl: `${base}/takk?metode=vipps&ref=${reference}`,
-      description: `Pomum forhåndsbestilling: ${orderSummaryText(order)}`,
+      description: `Pomum bestilling: ${orderSummaryText(order)}`,
     });
 
     // Ordredetaljene holdes i en kortvarig cookie til kunden kommer tilbake fra Vipps,
