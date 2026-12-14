@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
-const empty = { store: "", contact: "", email: "", phone: "", city: "", when: "", message: "", website: "" };
+const empty = { topic: "butikk", store: "", contact: "", email: "", phone: "", city: "", when: "", message: "", website: "" };
 
 export function RetailerForm() {
   const [data, setData] = useState(empty);
@@ -35,22 +35,33 @@ export function RetailerForm() {
   if (status === "sent") {
     return (
       <div className="notice" role="status" style={{ marginTop: 24 }}>
-        <strong>Takk!</strong> Vi tar kontakt innen to virkedager for å avtale en prat.
+        <strong>Tusen takk!</strong> Vi gleder oss til å høre mer, og tar kontakt innen to virkedager.
       </div>
     );
   }
 
   return (
     <form className="form" onSubmit={submit} style={{ marginTop: 24 }}>
-      <label>Butikkens navn<input type="text" autoComplete="organization" value={data.store} onChange={update("store")} required /></label>
-      <label>Navnet ditt<input type="text" autoComplete="name" value={data.contact} onChange={update("contact")} required /></label>
+      <fieldset style={{ border: 0, padding: 0, margin: 0, display: "grid", gap: 8 }}>
+        <legend style={{ fontSize: 14, fontWeight: 500, marginBottom: 8 }}>Hva gjelder det?</legend>
+        <label className="check">
+          <input type="radio" name="topic" value="butikk" checked={data.topic === "butikk"} onChange={update("topic")} />
+          <span>Til vår deli eller butikk</span>
+        </label>
+        <label className="check">
+          <input type="radio" name="topic" value="gaver" checked={data.topic === "gaver"} onChange={update("topic")} />
+          <span>Gaver til ansatte eller kunder</span>
+        </label>
+      </fieldset>
+      <label>Bedriftens navn<input type="text" autoComplete="organization" value={data.store} onChange={update("store")} required /></label>
+      <label>Ditt navn<input type="text" autoComplete="name" value={data.contact} onChange={update("contact")} required /></label>
       <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
         <label>E-post<input type="email" autoComplete="email" value={data.email} onChange={update("email")} required /></label>
         <label>Telefon<input type="tel" autoComplete="tel" value={data.phone} onChange={update("phone")} /></label>
       </div>
-      <label>Hvor ligger butikken?<input type="text" autoComplete="address-level2" placeholder="F.eks. Grünerløkka, Oslo" value={data.city} onChange={update("city")} required /></label>
-      <label>Når passer det å prate?<input type="text" placeholder="F.eks. tirsdag formiddag, eller etter kl. 15" value={data.when} onChange={update("when")} /></label>
-      <label>Noe vi bør vite? (valgfritt)<textarea rows={3} placeholder="Hva slags butikk, eller hvilke produkter du er nysgjerrig på" value={data.message} onChange={update("message")} /></label>
+      <label>Hvor holder dere til?<input type="text" autoComplete="address-level2" placeholder="F.eks. Grünerløkka, Oslo" value={data.city} onChange={update("city")} required /></label>
+      <label>Når passer det å prate?<input type="text" placeholder="F.eks. tirsdag formiddag" value={data.when} onChange={update("when")} /></label>
+      <label>Noe vi bør vite? (valgfritt)<textarea rows={3} placeholder={data.topic === "gaver" ? "Omtrent hvor mange, og når" : "Hvilke produkter er du nysgjerrig på?"} value={data.message} onChange={update("message")} /></label>
       {/* Felle for spam-roboter. Skjult for vanlige besøkende. */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" value={data.website} onChange={update("website")} style={{ position: "absolute", left: "-9999px" }} aria-hidden="true" />
       <p className="muted small" style={{ margin: 0 }}>
