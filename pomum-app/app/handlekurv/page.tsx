@@ -49,7 +49,7 @@ export default function CartPage() {
       })}
       <Totals items={valid} />
       <Link href="/kasse" className="btn btn-block" style={{ marginTop: 24 }}>Gå til kassen</Link>
-      <p className="center small muted" style={{ marginTop: 12 }}>{PAYMENTS_OPEN ? "Betal med Vipps eller kort" : "Bestilling åpner snart – du kan reservere allerede nå"}</p>
+      <p className="center small muted" style={{ marginTop: 12 }}>{PAYMENTS_OPEN ? "Betal med Vipps, Klarna eller kort" : "Bestilling åpner snart – du kan reservere allerede nå"}</p>
     </div>
   );
 }
