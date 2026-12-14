@@ -46,6 +46,12 @@ export default function PrivacyPage() {
         Vi bruker bare nødvendige funksjoner i nettleseren for å huske handlekurven og fullføre betalingen. Vi bruker
         ikke sporings- eller markedsføringscookies.
       </p>
+      <h2>Besøksstatistikk</h2>
+      <p>
+        Vi bruker Vercel Web Analytics for å se hvor mange som besøker nettsiden, hvilke sider som leses og hvor
+        besøkende kommer fra. Verktøyet bruker ikke informasjonskapsler og lagrer ikke opplysninger som kan knyttes til
+        deg som person.
+      </p>
 
       <h2>Dine rettigheter</h2>
       <p>
