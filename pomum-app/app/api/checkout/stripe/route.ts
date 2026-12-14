@@ -11,12 +11,16 @@ export async function POST(req: Request) {
     const body = await req.json();
     const order = buildOrder(body.items);
     const customer = parseCustomer(body.customer);
+    const klarna = body.method === "klarna";
     const stripe = getStripe();
     const base = siteUrl(new URL(req.url).origin);
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       locale: "nb",
+      ...(klarna
+        ? { payment_method_types: ["klarna" as const] }
+        : { excluded_payment_method_types: ["klarna" as const] }),
       customer_email: customer.email,
       line_items: order.lines.map((l) => ({
         quantity: l.qty,

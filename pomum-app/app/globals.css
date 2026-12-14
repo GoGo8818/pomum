@@ -69,6 +69,8 @@ p { margin: 0 0 1em; }
 .btn-ghost:hover { background: var(--espresso); color: var(--cream); }
 .btn-vipps { background: var(--vipps); color: #fff; }
 .btn-vipps:hover { background: #e34812; }
+.btn-klarna { background: #FFB3C7; color: #17120F; }
+.btn-klarna:hover { background: #ff9fb9; }
 .btn-block { width: 100%; }
 
 /* Hero */

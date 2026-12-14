@@ -14,7 +14,7 @@ export default function CheckoutPage() {
   const valid = items.filter((i) => getProduct(i.slug));
   const [customer, setCustomer] = useState(empty);
   const [accepted, setAccepted] = useState(false);
-  const [busy, setBusy] = useState<"" | "vipps" | "kort">("");
+  const [busy, setBusy] = useState<"" | "vipps" | "kort" | "klarna">("");
   const [error, setError] = useState("");
   const [cancelled, setCancelled] = useState(false);
 
@@ -32,7 +32,7 @@ export default function CheckoutPage() {
     try { sessionStorage.setItem("pomum_customer", JSON.stringify(next)); } catch {}
   };
 
-  async function pay(method: "vipps" | "kort") {
+  async function pay(method: "vipps" | "kort" | "klarna") {
     setError("");
     if (!accepted) {
       setError("Bekreft at du har lest salgsvilkårene.");
@@ -43,7 +43,7 @@ export default function CheckoutPage() {
       const res = await fetch(`/api/checkout/${method === "vipps" ? "vipps" : "stripe"}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: valid, customer }),
+        body: JSON.stringify({ items: valid, customer, method }),
       });
       const json = await res.json();
       if (!res.ok || !json.url) throw new Error(json.error || "Noe gikk galt. Prøv igjen.");
@@ -123,7 +123,8 @@ export default function CheckoutPage() {
 
           <div className="notice" style={{ marginTop: 8 }}>
             <strong>Sendes innen to arbeidsdager.</strong> Med Vipps reserveres beløpet nå og trekkes
-            når pakken sendes. Med kort belastes du nå. Du kan kansellere med full refusjon frem til vi sender.
+            når pakken sendes. Med kort belastes du nå. Med Klarna kan du betale senere eller dele opp
+            betalingen. Du kan kansellere med full refusjon frem til vi sender.
           </div>
 
           <label className="check">
@@ -139,8 +140,11 @@ export default function CheckoutPage() {
             <button type="button" className="btn btn-vipps btn-block" disabled={!!busy} onClick={() => pay("vipps")}>
               {busy === "vipps" ? "Åpner Vipps…" : "Betal med Vipps"}
             </button>
+            <button type="button" className="btn btn-klarna btn-block" disabled={!!busy} onClick={() => pay("klarna")}>
+              {busy === "klarna" ? "Åpner Klarna…" : "Betal med Klarna"}
+            </button>
             <button type="button" className="btn btn-block" disabled={!!busy} onClick={() => pay("kort")}>
-              {busy === "kort" ? "Åpner betaling…" : "Betal med kort, Apple Pay eller Google Pay"}
+              {busy === "kort" ? "Åpner betaling…" : "Kort, Apple Pay eller Google Pay"}
             </button>
           </div>
         </form>
