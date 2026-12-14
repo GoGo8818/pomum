@@ -1,6 +1,7 @@
 "use client";
 
-import { getProduct, formatKr } from "@/lib/products";
+import { getProduct, formatKr, products } from "@/lib/products";
+import { useCart } from "@/components/CartProvider";
 import { shippingFor } from "@/lib/order";
 import { FREE_SHIPPING_THRESHOLD_ORE, VAT_REGISTERED } from "@/lib/config";
 import type { CartItem } from "@/lib/order";
@@ -11,14 +12,55 @@ export function totalsFor(items: CartItem[]) {
   return { subtotal, shipping, total: subtotal + shipping };
 }
 
+// Finn den minste kombinasjonen av produkter som gir gratis frakt.
+// Færrest varer først, så varer kunden ikke har i kurven, så minst overskudd.
+export function freeShippingSuggestion(items: CartItem[], leftOre: number): string[] {
+  if (leftOre <= 0 || products.length === 0) return [];
+  const inCart = new Set(items.map((i) => i.slug));
+  let best: { slugs: string[]; score: [number, number, number] } | null = null;
+  const search = (start: number, picked: string[], sum: number) => {
+    if (sum >= leftOre) {
+      const fresh = picked.filter((s) => inCart.has(s)).length + (picked.length - new Set(picked).size);
+      const score: [number, number, number] = [picked.length, fresh, sum - leftOre];
+      if (!best || score[0] < best.score[0] || (score[0] === best.score[0] && (score[1] < best.score[1] || (score[1] === best.score[1] && score[2] < best.score[2])))) {
+        best = { slugs: [...picked], score };
+      }
+      return;
+    }
+    if (picked.length >= 4) return;
+    for (let i = start; i < products.length; i++) {
+      search(i, [...picked, products[i].slug], sum + products[i].priceOre);
+    }
+  };
+  search(0, [], 0);
+  return best ? (best as { slugs: string[] }).slugs : [];
+}
+
+function describe(slugs: string[]): string {
+  const counts = new Map<string, number>();
+  slugs.forEach((s) => counts.set(s, (counts.get(s) ?? 0) + 1));
+  const parts = [...counts].map(([slug, n]) => {
+    const name = getProduct(slug)?.name ?? slug;
+    return n > 1 ? `${n} × ${name}` : name;
+  });
+  return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} og ${parts[parts.length - 1]}` : parts[0];
+}
+
 export function Totals({ items }: { items: CartItem[] }) {
   const { subtotal, shipping, total } = totalsFor(items);
   const left = FREE_SHIPPING_THRESHOLD_ORE - subtotal;
+  const { add } = useCart();
+  const suggestion = freeShippingSuggestion(items, left);
   return (
     <div className="totals">
       {left > 0 ? (
         <div style={{ display: "block" }}>
-          <span className="small">Handle for {formatKr(left)} til, så får du gratis frakt.</span>
+          <span className="small">
+            {suggestion.length > 0
+              ? <>Legg til {describe(suggestion)}, så slipper du frakt.{" "}
+                  <button type="button" className="link-button small" onClick={() => suggestion.forEach((s) => add(s))}>Legg til</button></>
+              : <>Handle for {formatKr(left)} til, så får du gratis frakt.</>}
+          </span>
           <div className="progress"><span style={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD_ORE) * 100)}%` }} /></div>
         </div>
       ) : (
