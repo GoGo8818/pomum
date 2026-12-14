@@ -19,7 +19,7 @@ export async function POST(req: Request) {
       mode: "payment",
       locale: "nb",
       ...(klarna
-        ? { payment_method_types: ["klarna" as const] }
+        ? { allowed_payment_method_types: ["klarna" as const] }
         : { excluded_payment_method_types: ["klarna" as const] }),
       customer_email: customer.email,
       line_items: order.lines.map((l) => ({
