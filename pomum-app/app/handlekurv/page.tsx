@@ -33,7 +33,7 @@ export default function CartPage() {
             <ProductImage product={p} />
             <div>
               <Link href={`/produkter/${p.slug}`} style={{ textDecoration: "none", fontWeight: 500 }}>{p.name}</Link>
-              <div className="muted small">{p.size} · {formatKr(p.priceOre)}</div>
+              <div className="muted small">{p.size} · {item.qty > 1 ? `${item.qty} × ${formatKr(p.priceOre)} = ${formatKr(p.priceOre * item.qty)}` : formatKr(p.priceOre)}</div>
               <div style={{ display: "flex", gap: 14, alignItems: "center", marginTop: 8 }}>
                 <div className="qty">
                   <button aria-label="Færre" onClick={() => setQty(item.slug, item.qty - 1)}>−</button>

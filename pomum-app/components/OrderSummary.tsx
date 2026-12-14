@@ -41,7 +41,8 @@ function describe(slugs: string[]): string {
   slugs.forEach((s) => counts.set(s, (counts.get(s) ?? 0) + 1));
   const parts = [...counts].map(([slug, n]) => {
     const name = getProduct(slug)?.name ?? slug;
-    return n > 1 ? `${n} × ${name}` : name;
+    const price = getProduct(slug)?.priceOre ?? 0;
+    return n > 1 ? `${n} × ${name} (${formatKr(price * n)})` : name;
   });
   return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} og ${parts[parts.length - 1]}` : parts[0];
 }
