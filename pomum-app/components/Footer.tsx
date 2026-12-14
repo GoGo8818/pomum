@@ -21,6 +21,7 @@ export function Footer() {
           <h4>Pomum</h4>
           <Link href="/om-oss">Om oss</Link>
           <Link href="/kontakt">Kontakt</Link>
+          <Link href="/for-butikker">For butikker</Link>
           <a href={SHOP.instagram} target="_blank" rel="noreferrer">Instagram</a>
         </div>
         <div>
