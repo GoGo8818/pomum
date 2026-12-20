@@ -3,8 +3,8 @@
     {
       "size": "1 g",
       "usage": [
-        "Knus 3–4 tråder i en morter og trekk dem i litt varmt vann i 10 minutter.",
-        "Tilsett i ris, gryter, kaker eller varm melk."
+        "Knus 3–4 tråder i en morter og trekk dem i litt varm melk eller vann i 10 minutter.",
+        "Rør inn i pannacotta, kjøleskapsgrøt, desserter eller kakerøre."
       ],
       "ingredients": "100 % safran (Crocus sativus), hele tråder.",
       "active": true,
@@ -17,8 +17,8 @@
       "allergens": "Ingen kjente allergener.",
       "image": "/bilder/safran.jpg",
       "storage": "Oppbevares tørt, mørkt og i romtemperatur.",
-      "short": "Noen få tråder, og risen blir gyllen. Hele safrantråder med dyp farge og en duft som minner om honning og høy.",
-      "description": "Safran er verdens mest arbeidskrevende krydder. Hver blomst gir bare tre tråder, og alt plukkes for hånd tidlig om morgenen i den korte høstsesongen.\n\nVi har valgt hele tråder fremfor pulver, så du ser hva du får. Én boks holder lenge: 3–4 tråder er nok til en hel gryte.",
+      "short": "Noen få tråder, og pannacottaen blir gyllen. Hele safrantråder med dyp farge og en duft som minner om honning og høy.",
+      "description": "Safran er verdens mest arbeidskrevende krydder. Hver blomst gir bare tre tråder, og alt plukkes for hånd tidlig om morgenen i den korte høstsesongen.\n\nVi har valgt hele tråder fremfor pulver, så du ser hva du får. Én boks holder lenge: 3–4 tråder er nok til en hel pannacotta.",
       "gallery": [
         "/bilder/safran-2.jpg",
         "/bilder/alle-tre.jpg"
@@ -27,7 +27,7 @@
       "guide": [
         {
           "title": "Fargen",
-          "text": "God safran er dyp rød, nesten burgunder, helt ut i tuppen. Gule eller hvite ender er griffelen fra blomsten. Den gir lite farge og smak, men veier like mye."
+          "text": "God safran er dyp rød, nesten burgunder, helt ut i tuppen. Gule eller hvite ender er en del av blomsten som gir lite farge og smak, men som veier like mye."
         },
         {
           "title": "Vanntesten",
@@ -39,7 +39,7 @@
         },
         {
           "title": "Hva betyr extra negin?",
-          "text": "Negin er den høyeste kvalitetsklassen for safran fra Iran. Bare den røde delen av arret er med, trådene er lange og hele, og alt er sortert for hånd. Extra negin er de lengste og jevneste trådene i denne klassen. Det gir mest farge og aroma per gram, så du trenger færre tråder."
+          "text": "Negin er den høyeste kvalitetsklassen for safran fra Iran. Bare de dyprøde trådene er med, de er lange og hele, og alt er sortert for hånd. Extra negin er de lengste og jevneste trådene i denne klassen. Det gir mest farge og aroma per gram, så du trenger færre tråder."
         }
       ]
     },
