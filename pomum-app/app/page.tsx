@@ -23,8 +23,11 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-art">
-            {products.slice(0, 2).map((p) => (
-              <ProductImage key={p.slug} product={p} />
+            {products.slice(0, 3).map((p) => (
+              <Link key={p.slug} href={`/produkter/${p.slug}`} className="hero-thumb">
+                <ProductImage product={p} />
+                <span className="hero-thumb-name">{p.name}</span>
+              </Link>
             ))}
           </div>
         </div>
