@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products, getProduct, formatKr } from "@/lib/products";
-import { ProductImage } from "@/components/ProductImage";
+import { ProductGallery } from "@/components/ProductGallery";
 import { AddToCart } from "@/components/AddToCart";
 import { VAT_REGISTERED, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
 
@@ -25,7 +25,7 @@ export default async function ProductPage({ params }: Props) {
   return (
     <div className="wrap pdp">
       <div className="pdp-art">
-        <ProductImage product={product} />
+        <ProductGallery product={product} />
       </div>
       <div>
         <p className="breadcrumb">
@@ -48,6 +48,20 @@ export default async function ProductPage({ params }: Props) {
             <p key={i}>{d}</p>
           ))}
         </div>
+
+        {product.guide.length > 0 && (
+          <section className="guide">
+            {product.guideTitle && <h2 className="guide-title">{product.guideTitle}</h2>}
+            <dl>
+              {product.guide.map((g) => (
+                <div key={g.title} className="guide-item">
+                  <dt>{g.title}</dt>
+                  <dd>{g.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
 
         <div className="facts">
           <details open>

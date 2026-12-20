@@ -115,6 +115,16 @@ p { margin: 0 0 1em; }
 .breadcrumb { font-size: 14px; color: var(--espresso-soft); margin-bottom: 20px; }
 .breadcrumb a { text-decoration: none; }
 .pill { display: inline-block; background: var(--saffron); color: var(--espresso); border-radius: 999px; font-size: 12px; font-weight: 600; padding: 4px 12px; letter-spacing: 0.04em; }
+.gallery-main { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+.gallery-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+.gallery-thumb { padding: 0; border: 1px solid transparent; border-radius: 10px; overflow: hidden; background: none; cursor: pointer; opacity: .7; transition: opacity .2s, border-color .2s; }
+.gallery-thumb img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.gallery-thumb:hover, .gallery-thumb.is-active { opacity: 1; border-color: var(--espresso); }
+.guide { margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(39,27,18,.12); }
+.guide-title { font-size: 1.6rem; margin: 0 0 18px; }
+.guide dl { margin: 0; display: grid; gap: 18px; }
+.guide dt { font-family: var(--serif); font-size: 1.15rem; margin-bottom: 4px; }
+.guide dd { margin: 0; color: var(--espresso-soft); }
 .pdp-price { font-family: var(--serif); font-size: 2rem; margin: 12px 0 2px; }
 .add-to-cart { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 24px 0; }
 .qty { display: inline-flex; align-items: center; border: 1px solid var(--espresso); border-radius: 999px; }

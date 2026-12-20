@@ -19,6 +19,9 @@ export type Product = {
   storage: string;
   usage: string[];
   image: string;
+  gallery: string[];
+  guideTitle: string;
+  guide: { title: string; text: string }[];
   illustration: "saffron" | "molasses";
 };
 
@@ -37,6 +40,9 @@ function toProduct(p: RawProduct): Product {
     storage: p.storage || "",
     usage: (p.usage || []).filter(Boolean),
     image: p.image || "",
+    gallery: [p.image, ...((p as { gallery?: string[] }).gallery || [])].filter(Boolean) as string[],
+    guideTitle: (p as { guideTitle?: string }).guideTitle || "",
+    guide: ((p as { guide?: { title: string; text: string }[] }).guide || []).filter((g) => g && g.text),
     illustration: p.illustration === "molasses" ? "molasses" : "saffron",
   };
 }
