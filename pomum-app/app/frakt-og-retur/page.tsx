@@ -20,7 +20,7 @@ export default function ShippingPage() {
 
       <h2>Når sender vi?</h2>
       <p>
-        Vi pakker hver bestilling for hånd og sender den fra oss innen to arbeidsdager. Blir det
+        Vi sender hver bestilling fra oss innen to arbeidsdager. Blir det
         forsinkelser, gir vi beskjed på e-post. Du kan kansellere og få full refusjon frem til pakken er sendt.
       </p>
 
