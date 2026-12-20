@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { products, getProduct, formatKr } from "@/lib/products";
 import { ProductImage } from "@/components/ProductImage";
 import { AddToCart } from "@/components/AddToCart";
+import { absoluteUrl } from "@/lib/site";
 import { VAT_REGISTERED, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,15 +16,38 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProduct((await params).slug);
   if (!product) return {};
-  return { title: `${product.name} ${product.size}`, description: product.short };
+  return {
+    title: `${product.name} ${product.size}`,
+    description: product.short,
+    openGraph: product.image ? { images: [absoluteUrl(product.image)] } : undefined,
+  };
 }
 
 export default async function ProductPage({ params }: Props) {
   const product = getProduct((await params).slug);
   if (!product) notFound();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${product.name} ${product.size}`.trim(),
+    description: product.short,
+    image: product.image ? [absoluteUrl(product.image)] : undefined,
+    sku: product.slug,
+    brand: { "@type": "Brand", name: "Pomum" },
+    offers: {
+      "@type": "Offer",
+      url: absoluteUrl(`/produkter/${product.slug}`),
+      priceCurrency: "NOK",
+      price: (product.priceOre / 100).toFixed(2),
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+  };
+
   return (
     <div className="wrap pdp">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="pdp-art">
         <ProductImage product={product} />
       </div>
