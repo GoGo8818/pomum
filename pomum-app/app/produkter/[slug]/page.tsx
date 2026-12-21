@@ -15,15 +15,46 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProduct((await params).slug);
   if (!product) return {};
-  return { title: `${product.name} ${product.size}`, description: product.short };
+  return {
+    title: `${product.name} ${product.size}`,
+    description: product.short,
+    alternates: { canonical: `/produkter/${product.slug}` },
+    openGraph: {
+      type: "website",
+      title: `${product.name} ${product.size} – Pomum`,
+      description: product.short,
+      url: `/produkter/${product.slug}`,
+      images: product.gallery.map((src) => ({ url: src, width: 1400, height: 1400, alt: product.name })),
+    },
+  };
 }
 
 export default async function ProductPage({ params }: Props) {
   const product = getProduct((await params).slug);
   if (!product) notFound();
 
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://pomum.no";
+  // Produktdata som søkemotorer og annonseverktøy (f.eks. Pejd) kan lese
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.short,
+    image: product.gallery.map((src) => `${site}${src}`),
+    sku: product.slug,
+    brand: { "@type": "Brand", name: "Pomum" },
+    offers: {
+      "@type": "Offer",
+      url: `${site}/produkter/${product.slug}`,
+      priceCurrency: "NOK",
+      price: (product.priceOre / 100).toFixed(2),
+      availability: "https://schema.org/InStock",
+    },
+  };
+
   return (
     <div className="wrap pdp">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="pdp-art">
         <ProductGallery product={product} />
       </div>
