@@ -33,6 +33,7 @@ export default function PrivacyPage() {
         <li>Stripe (kortbetaling)</li>
         <li>Vipps MobilePay (Vipps-betaling)</li>
         <li>Vercel (drift av nettsiden)</li>
+        <li>Meta Platforms (annonser og måling, bare hvis du har sagt ja til informasjonskapsler)</li>
         <li>Resend (utsending av ordrebekreftelser)</li>
         <li>Fraktleverandør (levering av pakken)</li>
       </ul>
@@ -43,8 +44,15 @@ export default function PrivacyPage() {
 
       <h2>Informasjonskapsler</h2>
       <p>
-        Vi bruker bare nødvendige funksjoner i nettleseren for å huske handlekurven og fullføre betalingen. Vi bruker
-        ikke sporings- eller markedsføringscookies.
+        Vi bruker nødvendige funksjoner i nettleseren for å huske handlekurven og fullføre betalingen. Disse krever ikke
+        samtykke.
+      </p>
+      <p>
+        Hvis du sier ja i banneret, bruker vi også Meta-pikselen fra Meta Platforms (Facebook og Instagram). Den
+        registrerer hvilke sider du besøker, hva du legger i handlekurven og om du handler, slik at vi kan vise
+        annonser til folk som er interessert i produktene våre og måle om annonsene virker. Meta kan knytte dette til
+        din Meta-konto. Uten ditt ja lastes ikke pikselen. Du kan endre valget når som helst via «Informasjonskapsler»
+        nederst på siden.
       </p>
       <h2>Besøksstatistikk</h2>
       <p>

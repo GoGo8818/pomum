@@ -125,6 +125,36 @@
           "text": "Smør den på varmt brød med et dryss flaksalt, eller rør en skje inn i grøten."
         }
       ]
+    },
+    {
+      "active": true,
+      "name": "Smakspakken",
+      "slug": "smakspakken",
+      "price": 699,
+      "size": "3 glass",
+      "tagline": "Alle tre, med fri frakt.",
+      "illustration": "saffron",
+      "image": "/bilder/alle-tre.jpg",
+      "gallery": [
+        "/bilder/safran-clean.jpg",
+        "/bilder/granateplesaus-clean.jpg",
+        "/bilder/pistasjsmor-clean.jpg"
+      ],
+      "short": "Safran, granateplesaus og pistasjsmør i én pakke. Alt du trenger for å gi hverdagsmaten et løft, til en bedre pris og med fri frakt.",
+      "description": "Smakspakken er den enkleste måten å bli kjent med Pomum på. Du får ett glass av hver: safran 1 g, granateplesaus 215 g og pistasjsmør 215 g.\n\nKjøpt hver for seg koster de 777 kr. I pakken betaler du 699 kr, og frakten er gratis.",
+      "ingredients": "Safran: 100 % safran (Crocus sativus), hele tråder. Granateplesaus: granateplejuice, kokt og redusert. Pistasjsmør: 100 % pistasjnøtter.",
+      "allergens": "Pistasjsmøret inneholder pistasjnøtter. Kan inneholde spor av peanøtter, sesam og gluten.",
+      "origin": "Safran og granateplesaus: Iran. Pistasjsmør: Frankrike (pistasjnøtter fra Iran).",
+      "storage": "Se hvert produkt. Granateplesaus og pistasjsmør oppbevares mørkt og kjølig etter åpning.",
+      "usage": [
+        "Drypp granateplesaus over salat, halloumi eller stekt kjøtt.",
+        "Rør pistasjsmør inn i yoghurt, grøt eller is.",
+        "Trekk 3–4 safrantråder i varm melk til panna cotta eller chiapudding."
+      ],
+      "guideTitle": "",
+      "guide": [],
+      "bundle": true,
+      "freeShipping": true
     }
   ]
 }

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { products, getProduct, formatKr } from "@/lib/products";
 import { ProductGallery } from "@/components/ProductGallery";
 import { AddToCart } from "@/components/AddToCart";
+import { TrackView } from "@/components/TrackView";
 import { VAT_REGISTERED, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -54,6 +55,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <div className="wrap pdp">
+      <TrackView slug={product.slug} name={product.name} value={product.priceOre / 100} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="pdp-art">
         <ProductGallery product={product} />

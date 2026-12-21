@@ -28,8 +28,9 @@ export type Order = {
   totalOre: number;
 };
 
-export function shippingFor(subtotalOre: number): number {
+export function shippingFor(subtotalOre: number, slugs: string[] = []): number {
   if (subtotalOre <= 0) return 0;
+  if (slugs.some((s) => getProduct(s)?.freeShipping)) return 0;
   return subtotalOre >= FREE_SHIPPING_THRESHOLD_ORE ? 0 : SHIPPING_ORE;
 }
 
@@ -53,7 +54,7 @@ export function buildOrder(items: unknown): Order {
     });
   }
   const subtotalOre = lines.reduce((s, l) => s + l.totalOre, 0);
-  const shippingOre = shippingFor(subtotalOre);
+  const shippingOre = shippingFor(subtotalOre, lines.map((l) => l.slug));
   return { lines, subtotalOre, shippingOre, totalOre: subtotalOre + shippingOre };
 }
 

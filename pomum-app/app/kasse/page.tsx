@@ -5,7 +5,9 @@ import { useEffect, useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { getProduct, formatKr } from "@/lib/products";
 import { Totals } from "@/components/OrderSummary";
-import { PAYMENTS_OPEN, SITE, SHOP } from "@/lib/config";
+import { PAYMENTS_OPEN, VIPPS_OPEN, SITE, SHOP } from "@/lib/config";
+import { totalsFor } from "@/components/OrderSummary";
+import { track } from "@/lib/track";
 
 const empty = { name: "", email: "", phone: "", address: "", postcode: "", city: "" };
 
@@ -39,6 +41,8 @@ export default function CheckoutPage() {
       return;
     }
     setBusy(method);
+    track("InitiateCheckout", { content_ids: valid.map((i) => i.slug), num_items: valid.reduce((s, i) => s + i.qty, 0), value: totalsFor(valid).total / 100, currency: "NOK" });
+    try { sessionStorage.setItem("pomum_last_order_value", String(totalsFor(valid).total / 100)); sessionStorage.setItem("pomum_last_order_ids", JSON.stringify(valid.map((i) => i.slug))); } catch {}
     try {
       const res = await fetch(`/api/checkout/${method === "vipps" ? "vipps" : "stripe"}`, {
         method: "POST",
@@ -122,8 +126,7 @@ export default function CheckoutPage() {
           </div>
 
           <div className="notice" style={{ marginTop: 8 }}>
-            <strong>Sendes innen to arbeidsdager.</strong> Med Vipps reserveres beløpet nå og trekkes
-            når pakken sendes. Med kort belastes du nå. Med Klarna kan du betale senere eller dele opp
+            <strong>Sendes innen to arbeidsdager.</strong>{VIPPS_OPEN && " Med Vipps reserveres beløpet nå og trekkes når pakken sendes."} Med kort belastes du nå. Med Klarna kan du betale senere eller dele opp
             betalingen. Du kan kansellere med full refusjon frem til vi sender.
           </div>
 
@@ -137,9 +140,11 @@ export default function CheckoutPage() {
           {error && <div className="error" role="alert">{error}</div>}
 
           <div className="pay-buttons">
-            <button type="button" className="btn btn-vipps btn-block" disabled={!!busy} onClick={() => pay("vipps")}>
-              {busy === "vipps" ? "Åpner Vipps…" : "Betal med Vipps"}
-            </button>
+            {VIPPS_OPEN && (
+              <button type="button" className="btn btn-vipps btn-block" disabled={!!busy} onClick={() => pay("vipps")}>
+                {busy === "vipps" ? "Åpner Vipps…" : "Betal med Vipps"}
+              </button>
+            )}
             <button type="button" className="btn btn-klarna btn-block" disabled={!!busy} onClick={() => pay("klarna")}>
               {busy === "klarna" ? "Åpner Klarna…" : "Betal med Klarna"}
             </button>

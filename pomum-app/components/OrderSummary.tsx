@@ -8,14 +8,15 @@ import type { CartItem } from "@/lib/order";
 
 export function totalsFor(items: CartItem[]) {
   const subtotal = items.reduce((s, i) => s + (getProduct(i.slug)?.priceOre ?? 0) * i.qty, 0);
-  const shipping = shippingFor(subtotal);
+  const shipping = shippingFor(subtotal, items.map((i) => i.slug));
   return { subtotal, shipping, total: subtotal + shipping };
 }
 
 // Finn den minste kombinasjonen av produkter som gir gratis frakt.
 // Færrest varer først, så varer kunden ikke har i kurven, så minst overskudd.
 export function freeShippingSuggestion(items: CartItem[], leftOre: number): string[] {
-  if (leftOre <= 0 || products.length === 0) return [];
+  const singles = products.filter((p) => !p.bundle);
+  if (leftOre <= 0 || singles.length === 0) return [];
   const inCart = new Set(items.map((i) => i.slug));
   let best: { slugs: string[]; score: [number, number, number] } | null = null;
   const search = (start: number, picked: string[], sum: number) => {
@@ -28,8 +29,8 @@ export function freeShippingSuggestion(items: CartItem[], leftOre: number): stri
       return;
     }
     if (picked.length >= 4) return;
-    for (let i = start; i < products.length; i++) {
-      search(i, [...picked, products[i].slug], sum + products[i].priceOre);
+    for (let i = start; i < singles.length; i++) {
+      search(i, [...picked, singles[i].slug], sum + singles[i].priceOre);
     }
   };
   search(0, [], 0);
@@ -49,7 +50,7 @@ function describe(slugs: string[]): string {
 
 export function Totals({ items }: { items: CartItem[] }) {
   const { subtotal, shipping, total } = totalsFor(items);
-  const left = FREE_SHIPPING_THRESHOLD_ORE - subtotal;
+  const left = shipping === 0 ? 0 : FREE_SHIPPING_THRESHOLD_ORE - subtotal;
   const { add } = useCart();
   const suggestion = freeShippingSuggestion(items, left);
   return (

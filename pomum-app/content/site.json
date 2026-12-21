@@ -13,7 +13,8 @@
     "vatRegistered": false,
     "paymentsOpen": true,
     "paymentsClosedMessage": "Bestilling åpner om noen dager. Send oss en e-post, så holder vi av varene til deg og gir beskjed så snart du kan betale.",
-    "banner": "Sendes innen to arbeidsdager · gratis frakt over 750 kr"
+    "banner": "Sendes innen to arbeidsdager · gratis frakt over 750 kr",
+    "vippsOpen": false
   },
   "home": {
     "eyebrow": "",
@@ -58,5 +59,8 @@
         "body": "Ingen snarveier, ingen fyllstoffer. Bare råvarer som smaker av noe, og som er verdt å dele med noen du er glad i."
       }
     ]
+  },
+  "marketing": {
+    "metaPixelId": ""
   }
 }

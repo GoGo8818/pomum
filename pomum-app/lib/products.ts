@@ -23,6 +23,10 @@ export type Product = {
   guideTitle: string;
   guide: { title: string; text: string }[];
   illustration: "saffron" | "molasses";
+  /** Pakke med flere produkter – foreslås ikke som fraktfyll. */
+  bundle: boolean;
+  /** Gir gratis frakt på hele bestillingen. */
+  freeShipping: boolean;
 };
 
 function toProduct(p: RawProduct): Product {
@@ -44,6 +48,8 @@ function toProduct(p: RawProduct): Product {
     guideTitle: (p as { guideTitle?: string }).guideTitle || "",
     guide: ((p as { guide?: { title: string; text: string }[] }).guide || []).filter((g) => g && g.text),
     illustration: p.illustration === "molasses" ? "molasses" : "saffron",
+    bundle: !!(p as { bundle?: boolean }).bundle,
+    freeShipping: !!(p as { freeShipping?: boolean }).freeShipping,
   };
 }
 

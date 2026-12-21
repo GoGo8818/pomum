@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "./CartProvider";
+import { track } from "@/lib/track";
 
 type Status = "checking" | "ok" | "pending" | "failed";
 
@@ -41,7 +42,16 @@ export function ThankYou({ method, vippsRef, cardPaid, expected }: {
   }, [method, vippsRef]);
 
   useEffect(() => {
-    if (status === "ok") clear();
+    if (status === "ok") {
+      try {
+        const value = Number(sessionStorage.getItem("pomum_last_order_value"));
+        const ids = JSON.parse(sessionStorage.getItem("pomum_last_order_ids") || "[]");
+        if (value > 0) track("Purchase", { value, currency: "NOK", content_ids: ids, content_type: "product" });
+        sessionStorage.removeItem("pomum_last_order_value");
+        sessionStorage.removeItem("pomum_last_order_ids");
+      } catch {}
+      clear();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
 

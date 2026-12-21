@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { SHOP } from "@/lib/config";
+import { SHOP, META_PIXEL_ID } from "@/lib/config";
+import { CookieSettingsLink } from "./CookieConsent";
 
 export function Footer() {
   return (
@@ -29,6 +30,7 @@ export function Footer() {
           <Link href="/frakt-og-retur">Frakt og retur</Link>
           <Link href="/salgsvilkar">Salgsvilkår</Link>
           <Link href="/personvern">Personvern</Link>
+          {META_PIXEL_ID && <CookieSettingsLink />}
         </div>
       </div>
       <div className="wrap footer-legal">

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "./CartProvider";
+import { getProduct } from "@/lib/products";
+import { track } from "@/lib/track";
 
 export function AddToCart({ slug, compact = false }: { slug: string; compact?: boolean }) {
   const { add } = useCart();
@@ -11,6 +13,8 @@ export function AddToCart({ slug, compact = false }: { slug: string; compact?: b
 
   const onAdd = () => {
     add(slug, qty);
+    const p = getProduct(slug);
+    if (p) track("AddToCart", { content_ids: [slug], content_name: p.name, content_type: "product", value: (p.priceOre * qty) / 100, currency: "NOK" });
     setAdded(true);
   };
 

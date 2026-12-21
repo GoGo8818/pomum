@@ -17,6 +17,8 @@
 
     var productFields = [
       { label: "Vis i butikken", name: "active", widget: "boolean", default: true },
+      { label: "Er en pakke (foreslås ikke som fraktfyll)", name: "bundle", widget: "boolean", required: false, default: false },
+      { label: "Gir gratis frakt", name: "freeShipping", widget: "boolean", required: false, default: false },
       { label: "Navn", name: "name", widget: "string" },
       { label: "Nettadresse (kun små bokstaver, ingen mellomrom)", name: "slug", widget: "string",
         hint: "Brukes i lenken, f.eks. pomum.no/produkter/safran. Ikke endre etter at butikken er live." },
@@ -104,9 +106,15 @@
                   { label: "Gratis frakt fra (kr)", name: "freeShippingFromKr", widget: "number", value_type: "float" },
                   { label: "Betaling er åpen", name: "paymentsOpen", widget: "boolean",
                     hint: "Slå på når Stripe og/eller Vipps er satt opp. Når den er av, viser kassen meldingen under i stedet for betalingsknapper." },
+                  { label: "Vis Vipps i kassen", name: "vippsOpen", widget: "boolean", required: false,
+                    hint: "Slå på først når Vipps-avtalen er godkjent og Vipps-nøklene er lagt inn i Vercel." },
                   { label: "Melding i kassen når betaling er stengt", name: "paymentsClosedMessage", widget: "text" },
                   { label: "Selskapet er mva-registrert", name: "vatRegistered", widget: "boolean",
-                    hint: "Slå på når SMILGO AS er registrert. Da vises «inkl. mva» på priser og kvitteringer." }
+                    hint: "Slå på når Pomum AS er registrert. Da vises «inkl. mva» på priser og kvitteringer." }
+                ]},
+                { label: "Markedsføring", name: "marketing", widget: "object", required: false, fields: [
+                  { label: "Meta-piksel-ID", name: "metaPixelId", widget: "string", required: false,
+                    hint: "Tallet fra Meta Business Suite → Hendelsesbehandling. Tomt = ingen piksel og ikke noe samtykkebanner." }
                 ]},
                 { label: "Firmaopplysninger", name: "company", widget: "object", fields: [
                   { label: "Selskapsnavn", name: "legalName", widget: "string" },

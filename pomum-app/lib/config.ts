@@ -23,3 +23,9 @@ export function fill(text: string): string {
 export function siteUrl(fallback?: string): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || fallback || "http://localhost:3000").replace(/\/$/, "");
 }
+
+/** Vipps-knappen vises bare når Vipps-avtalen er på plass og nøklene er lagt inn i Vercel. */
+export const VIPPS_OPEN: boolean = !!(site.shop as { vippsOpen?: boolean }).vippsOpen;
+
+/** Meta-pikselens ID fra Meta Business Suite → Hendelsesbehandling. Tom = ingen piksel. */
+export const META_PIXEL_ID: string = String((site as { marketing?: { metaPixelId?: string } }).marketing?.metaPixelId || "").trim();
