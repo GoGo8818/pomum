@@ -130,7 +130,7 @@
       ]
     },
     {
-      "active": true,
+      "active": false,
       "name": "Smakspakken",
       "slug": "smakspakken",
       "price": 699,
