@@ -17,7 +17,7 @@
     "vippsOpen": false
   },
   "home": {
-    "eyebrow": "",
+    "eyebrow": " ",
     "title": "Smaken av det lille ekstra.",
     "lead": "Pomum er for deg som setter pris på de små detaljene som løfter et måltid. Safran, granateple og pistasj av høy kvalitet, valgt med omhu og hentet i små partier. Vi starter med noen få produkter vi står helt inne for, og tar oss tid til å gjøre hvert av dem riktig.",
     "productsHeading": "Kolleksjonen",
@@ -61,6 +61,6 @@
     ]
   },
   "marketing": {
-    "metaPixelId": ""
+    "metaPixelId": "2474723719929682"
   }
 }
