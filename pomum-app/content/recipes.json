@@ -3,7 +3,7 @@
   "lead": "Enkel mat med det lille ekstra.",
   "recipes": [
     {
-      "active": false,
+      "active": true,
       "name": "Safrankake med pistasjsmør",
       "slug": "safrankake-med-pistasjsmor",
       "image": "/bilder/safran-pistasjkake.jpg",
@@ -17,22 +17,22 @@
       "servings": 8,
       "minutes": 45,
       "ingredients": [
-        "100 g smør",
-        "100 g hvit sjokolade",
-        "0,25 g safran (en fjerdedel av glasset)",
+        "150 g smør",
+        "150 g hvit sjokolade",
+        "0,5 g safran (et halvt glass)",
         "2 egg",
-        "1,5 dl sukker",
-        "1,5 dl hvetemel",
-        "1 klype salt",
-        "1,5 ss pistasjsmør",
+        "50 g sukker",
+        "150 g hvetemel",
+        "1–1,5 ts pistasjsmør",
         "En liten neve pistasjnøtter",
+        "Noen safrantråder til pynt",
         "Smør og litt mel til formen"
       ],
       "steps": [
         "Sett ovnen på 175 grader over- og undervarme. Legg bakepapir i bunnen av en springform på 18 cm, og smør og mel kantene.",
         "Knus safranen i en morter.",
         "Smelt smøret på lav varme. Rør inn safranen, ta kjelen av platen og smelt sjokoladen i det varme smøret. La det stå i 5 minutter.",
-        "Visp egg og sukker lett sammen, og rør det inn i kjelen. Vend inn mel og salt, og rør til røren er blank og helt glatt og renner i et seigt bånd fra skjeen.",
+        "Visp egg og sukker lett sammen, og rør det inn i kjelen. Vend inn melet, og rør til røren er blank og helt glatt og renner i et seigt bånd fra skjeen.",
         "Hell røren i formen. Drypp pistasjsmøret over i tynne striper, og dra en kniv gjennom bare noen få ganger, så kaken holder seg gul.",
         "Stek midt i ovnen i 20–25 minutter. Kaken skal være fast i kanten og litt bløt i midten.",
         "La kaken bli helt kald i formen. Skjær den i biter, og pynt med hakkede pistasjnøtter og noen safrantråder."
