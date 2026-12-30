@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SHOP, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
+import { DELIVERY_CHOICE_OPEN } from "@/lib/delivery";
 import { formatKr } from "@/lib/products";
 
 export const metadata: Metadata = { title: "Salgsvilkår" };
@@ -27,8 +28,8 @@ export default function TermsPage() {
 
       <h2>3. Pris</h2>
       <p>
-        Oppgitt pris er totalprisen kjøper skal betale, inkludert eventuelle avgifter. Frakt er {formatKr(SHIPPING_ORE)} per bestilling og
-        gratis for bestillinger over {formatKr(FREE_SHIPPING_THRESHOLD_ORE)}. Fraktkostnaden vises i handlekurven før kjøpet bekreftes.
+        Oppgitt pris er totalprisen kjøper skal betale, inkludert eventuelle avgifter. Frakt er {DELIVERY_CHOICE_OPEN && "fra "}{formatKr(SHIPPING_ORE)} per bestilling og
+        gratis for bestillinger over {formatKr(FREE_SHIPPING_THRESHOLD_ORE)}. Fraktkostnaden vises i {DELIVERY_CHOICE_OPEN ? "kassen" : "handlekurven"} før kjøpet bekreftes.
       </p>
 
       <h2>4. Avtaleinngåelse</h2>

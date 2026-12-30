@@ -9,8 +9,8 @@ export async function POST(req: Request) {
   }
   try {
     const body = await req.json();
-    const order = buildOrder(body.items);
     const customer = parseCustomer(body.customer);
+    const order = buildOrder(body.items, body.delivery, customer.postcode);
     const klarna = body.method === "klarna";
     const stripe = getStripe();
     const base = siteUrl(new URL(req.url).origin);
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
         {
           shipping_rate_data: {
             type: "fixed_amount",
-            display_name: order.shippingOre === 0 ? "Gratis frakt" : "Frakt",
+            display_name: order.deliveryName ?? (order.shippingOre === 0 ? "Gratis frakt" : "Frakt"),
             fixed_amount: { amount: order.shippingOre, currency: "nok" },
           },
         },
@@ -52,6 +52,7 @@ export async function POST(req: Request) {
         address: customer.address,
         postcode: customer.postcode,
         city: customer.city,
+        delivery: typeof body.delivery === "string" ? body.delivery : "",
         items: JSON.stringify(order.lines.map((l) => ({ slug: l.slug, qty: l.qty }))),
       },
       payment_intent_data: {

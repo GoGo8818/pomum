@@ -1,5 +1,6 @@
 import { getProduct, formatKr } from "./products";
 import { SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE, VAT_REGISTERED } from "./config";
+import { DELIVERY_CHOICE_OPEN, findDelivery } from "./delivery";
 
 export type CartItem = { slug: string; qty: number };
 
@@ -25,17 +26,20 @@ export type Order = {
   lines: OrderLine[];
   subtotalOre: number;
   shippingOre: number;
+  /** Navnet på leveringsmåten, bare når kunden kan velge. */
+  deliveryName?: string;
   totalOre: number;
 };
 
-export function shippingFor(subtotalOre: number, slugs: string[] = []): number {
+/** Ved gratis frakt er standardfrakten gratis. For dyrere levering betaler kunden bare mellomlegget. */
+export function shippingFor(subtotalOre: number, slugs: string[] = [], deliveryOre: number = SHIPPING_ORE): number {
   if (subtotalOre <= 0) return 0;
-  if (slugs.some((s) => getProduct(s)?.freeShipping)) return 0;
-  return subtotalOre >= FREE_SHIPPING_THRESHOLD_ORE ? 0 : SHIPPING_ORE;
+  const free = subtotalOre >= FREE_SHIPPING_THRESHOLD_ORE || slugs.some((s) => getProduct(s)?.freeShipping);
+  return free ? Math.max(0, deliveryOre - SHIPPING_ORE) : deliveryOre;
 }
 
 /** Bygger ordren på serveren fra katalogen, aldri fra priser sendt av nettleseren. */
-export function buildOrder(items: unknown): Order {
+export function buildOrder(items: unknown, deliveryId?: unknown, postcode = ""): Order {
   if (!Array.isArray(items) || items.length === 0) throw new Error("Handlekurven er tom.");
   const lines: OrderLine[] = [];
   for (const raw of items) {
@@ -54,8 +58,16 @@ export function buildOrder(items: unknown): Order {
     });
   }
   const subtotalOre = lines.reduce((s, l) => s + l.totalOre, 0);
-  const shippingOre = shippingFor(subtotalOre, lines.map((l) => l.slug));
-  return { lines, subtotalOre, shippingOre, totalOre: subtotalOre + shippingOre };
+  const delivery = findDelivery(deliveryId, postcode);
+  if (!delivery) throw new Error("Leveringsmåten er ikke tilgjengelig for postnummeret. Velg en annen.");
+  const shippingOre = shippingFor(subtotalOre, lines.map((l) => l.slug), delivery.priceOre);
+  return {
+    lines,
+    subtotalOre,
+    shippingOre,
+    deliveryName: DELIVERY_CHOICE_OPEN ? delivery.name : undefined,
+    totalOre: subtotalOre + shippingOre,
+  };
 }
 
 const clean = (v: unknown, max = 120) =>
@@ -102,7 +114,7 @@ export function orderEmailHtml(opts: {
   <h2 style="margin:0 0 8px">${esc(heading)}</h2>
   <p>${esc(intro)}</p>
   <table style="width:100%;border-collapse:collapse;border-top:1px solid #ddd;border-bottom:1px solid #ddd">${rows}
-  <tr><td style="padding:6px 0">Frakt</td><td style="padding:6px 0;text-align:right">${order.shippingOre ? formatKr(order.shippingOre) : "Gratis"}</td></tr>
+  <tr><td style="padding:6px 0">Frakt${order.deliveryName ? ` (${esc(order.deliveryName)})` : ""}</td><td style="padding:6px 0;text-align:right">${order.shippingOre ? formatKr(order.shippingOre) : "Gratis"}</td></tr>
   <tr><td style="padding:6px 0"><strong>Totalt${VAT_REGISTERED ? " (inkl. mva)" : ""}</strong></td><td style="padding:6px 0;text-align:right"><strong>${formatKr(order.totalOre)}</strong></td></tr></table>
   <p><strong>Leveres til:</strong><br>${esc(customer.name)}<br>${esc(customer.address)}<br>${esc(customer.postcode)} ${esc(customer.city)}<br>${esc(customer.email)} · ${esc(customer.phone)}</p>
   <p style="color:#777;font-size:13px">Betaling: ${esc(method)} · Referanse: ${esc(reference)}</p>

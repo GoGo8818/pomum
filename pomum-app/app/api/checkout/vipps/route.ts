@@ -10,8 +10,8 @@ export async function POST(req: Request) {
   }
   try {
     const body = await req.json();
-    const order = buildOrder(body.items);
     const customer = parseCustomer(body.customer);
+    const order = buildOrder(body.items, body.delivery, customer.postcode);
     const reference = newReference();
     const base = siteUrl(new URL(req.url).origin);
 
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     // Ordredetaljene holdes i en kortvarig cookie til kunden kommer tilbake fra Vipps,
     // slik at bekreftelses-e-posten kan inneholde leveringsadressen.
     const jar = await cookies();
-    jar.set("pomum_vipps_order", JSON.stringify({ reference, items: body.items, customer }), {
+    jar.set("pomum_vipps_order", JSON.stringify({ reference, items: body.items, customer, delivery: body.delivery }), {
       httpOnly: true,
       sameSite: "lax",
       secure: base.startsWith("https"),

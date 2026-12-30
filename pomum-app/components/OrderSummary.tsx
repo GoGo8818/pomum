@@ -3,12 +3,12 @@
 import { getProduct, formatKr, products } from "@/lib/products";
 import { useCart } from "@/components/CartProvider";
 import { shippingFor } from "@/lib/order";
-import { FREE_SHIPPING_THRESHOLD_ORE, VAT_REGISTERED } from "@/lib/config";
+import { SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE, VAT_REGISTERED } from "@/lib/config";
 import type { CartItem } from "@/lib/order";
 
-export function totalsFor(items: CartItem[]) {
+export function totalsFor(items: CartItem[], deliveryOre: number = SHIPPING_ORE) {
   const subtotal = items.reduce((s, i) => s + (getProduct(i.slug)?.priceOre ?? 0) * i.qty, 0);
-  const shipping = shippingFor(subtotal, items.map((i) => i.slug));
+  const shipping = shippingFor(subtotal, items.map((i) => i.slug), deliveryOre);
   return { subtotal, shipping, total: subtotal + shipping };
 }
 
@@ -48,9 +48,9 @@ function describe(slugs: string[]): string {
   return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} og ${parts[parts.length - 1]}` : parts[0];
 }
 
-export function Totals({ items }: { items: CartItem[] }) {
-  const { subtotal, shipping, total } = totalsFor(items);
-  const left = shipping === 0 ? 0 : FREE_SHIPPING_THRESHOLD_ORE - subtotal;
+export function Totals({ items, deliveryOre = SHIPPING_ORE }: { items: CartItem[]; deliveryOre?: number }) {
+  const { subtotal, shipping, total } = totalsFor(items, deliveryOre);
+  const left = totalsFor(items).shipping === 0 ? 0 : FREE_SHIPPING_THRESHOLD_ORE - subtotal;
   const { add } = useCart();
   const suggestion = freeShippingSuggestion(items, left);
   return (
@@ -66,7 +66,7 @@ export function Totals({ items }: { items: CartItem[] }) {
           <div className="progress"><span style={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD_ORE) * 100)}%` }} /></div>
         </div>
       ) : (
-        <div className="small" style={{ color: "#4d6a1f" }}>Du har gratis frakt ✓</div>
+        <div className="small" style={{ color: "#4d6a1f" }}>{shipping === 0 ? "Du har gratis frakt ✓" : "Du betaler bare mellomlegget for frakten ✓"}</div>
       )}
       <div><span>Varer</span><span>{formatKr(subtotal)}</span></div>
       <div><span>Frakt</span><span>{shipping === 0 ? "Gratis" : formatKr(shipping)}</span></div>

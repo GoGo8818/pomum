@@ -104,6 +104,16 @@
                   { label: "Stripe øverst på siden", name: "banner", widget: "string", hint: "Skriv {sending} for å vise sendedatoen." },
                   { label: "Fraktpris (kr)", name: "shippingKr", widget: "number", value_type: "float" },
                   { label: "Gratis frakt fra (kr)", name: "freeShippingFromKr", widget: "number", value_type: "float" },
+                  { label: "La kunden velge leveringsmåte", name: "deliveryChoiceOpen", widget: "boolean", required: false,
+                    hint: "Slå på først når fraktavtalene er klare. Av = alle betaler fraktprisen over." },
+                  { label: "Ekstra leveringsmåter", name: "extraDelivery", widget: "list", required: false, summary: "{{fields.name}}", fields: [
+                    { label: "Kode (ikke endre)", name: "id", widget: "string" },
+                    { label: "Vis denne", name: "active", widget: "boolean", required: false },
+                    { label: "Navn", name: "name", widget: "string" },
+                    { label: "Forklaring", name: "description", widget: "string", required: false },
+                    { label: "Pris (kr)", name: "priceKr", widget: "number", value_type: "float" },
+                    { label: "Postnumre", name: "postcodes", widget: "string", required: false, hint: "F.eks. 0001-1299, 1400. Tomt = hele landet." }
+                  ]},
                   { label: "Betaling er åpen", name: "paymentsOpen", widget: "boolean",
                     hint: "Slå på når Stripe og/eller Vipps er satt opp. Når den er av, viser kassen meldingen under i stedet for betalingsknapper." },
                   { label: "Vis Vipps i kassen", name: "vippsOpen", widget: "boolean", required: false,

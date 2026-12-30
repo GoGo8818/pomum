@@ -14,7 +14,26 @@
     "paymentsOpen": true,
     "paymentsClosedMessage": "Bestilling åpner om noen dager. Send oss en e-post, så holder vi av varene til deg og gir beskjed så snart du kan betale.",
     "banner": "Sendes innen to arbeidsdager · gratis frakt over 750 kr",
-    "vippsOpen": false
+    "vippsOpen": false,
+    "deliveryChoiceOpen": false,
+    "extraDelivery": [
+      {
+        "id": "hentested",
+        "active": true,
+        "name": "Hentested i nærheten",
+        "description": "Hentes på posten eller i butikk.",
+        "priceKr": 99,
+        "postcodes": ""
+      },
+      {
+        "id": "hjem",
+        "active": false,
+        "name": "Levert hjem på kvelden",
+        "description": "Leveres på døren.",
+        "priceKr": 129,
+        "postcodes": "0001-1299"
+      }
+    ]
   },
   "home": {
     "eyebrow": " ",

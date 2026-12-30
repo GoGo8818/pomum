@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SHOP, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
+import { DELIVERY_CHOICE_OPEN } from "@/lib/delivery";
 import { formatKr } from "@/lib/products";
 
 export const metadata: Metadata = { title: "Frakt og retur" };
@@ -13,7 +14,7 @@ export default function ShippingPage() {
       <h2>Frakt</h2>
       <ul>
         <li>Vi sender til hele Norge.</li>
-        <li>Frakt koster {formatKr(SHIPPING_ORE)}.</li>
+        <li>Frakt koster {DELIVERY_CHOICE_OPEN && "fra "}{formatKr(SHIPPING_ORE)}.{DELIVERY_CHOICE_OPEN && " Du velger leveringsmåte i kassen."}</li>
         <li>Gratis frakt når du handler for {formatKr(FREE_SHIPPING_THRESHOLD_ORE)} eller mer.</li>
         <li>Pakken sendes som brev eller pakke i postkassen når den får plass, ellers til nærmeste hentested.</li>
       </ul>

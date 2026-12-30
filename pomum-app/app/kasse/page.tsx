@@ -7,6 +7,8 @@ import { getProduct, formatKr } from "@/lib/products";
 import { Totals } from "@/components/OrderSummary";
 import { PAYMENTS_OPEN, VIPPS_OPEN, SITE, SHOP } from "@/lib/config";
 import { totalsFor } from "@/components/OrderSummary";
+import { DELIVERY_CHOICE_OPEN, STANDARD_DELIVERY, deliveryOptions } from "@/lib/delivery";
+import { shippingFor } from "@/lib/order";
 import { track } from "@/lib/track";
 
 const empty = { name: "", email: "", phone: "", address: "", postcode: "", city: "" };
@@ -19,6 +21,10 @@ export default function CheckoutPage() {
   const [busy, setBusy] = useState<"" | "vipps" | "kort" | "klarna">("");
   const [error, setError] = useState("");
   const [cancelled, setCancelled] = useState(false);
+  const [deliveryId, setDeliveryId] = useState(STANDARD_DELIVERY.id);
+  const options = deliveryOptions(customer.postcode);
+  // Bytter kunden postnummer til et sted valget ikke dekker, går vi tilbake til standard.
+  const delivery = options.find((o) => o.id === deliveryId) ?? STANDARD_DELIVERY;
 
   useEffect(() => {
     setCancelled(new URLSearchParams(window.location.search).has("avbrutt"));
@@ -41,13 +47,13 @@ export default function CheckoutPage() {
       return;
     }
     setBusy(method);
-    track("InitiateCheckout", { content_ids: valid.map((i) => i.slug), num_items: valid.reduce((s, i) => s + i.qty, 0), value: totalsFor(valid).total / 100, currency: "NOK" });
-    try { sessionStorage.setItem("pomum_last_order_value", String(totalsFor(valid).total / 100)); sessionStorage.setItem("pomum_last_order_ids", JSON.stringify(valid.map((i) => i.slug))); } catch {}
+    track("InitiateCheckout", { content_ids: valid.map((i) => i.slug), num_items: valid.reduce((s, i) => s + i.qty, 0), value: totalsFor(valid, delivery.priceOre).total / 100, currency: "NOK" });
+    try { sessionStorage.setItem("pomum_last_order_value", String(totalsFor(valid, delivery.priceOre).total / 100)); sessionStorage.setItem("pomum_last_order_ids", JSON.stringify(valid.map((i) => i.slug))); } catch {}
     try {
       const res = await fetch(`/api/checkout/${method === "vipps" ? "vipps" : "stripe"}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: valid, customer, method }),
+        body: JSON.stringify({ items: valid, customer, method, delivery: delivery.id }),
       });
       const json = await res.json();
       if (!res.ok || !json.url) throw new Error(json.error || "Noe gikk galt. Prøv igjen.");
@@ -125,6 +131,29 @@ export default function CheckoutPage() {
             <label>Poststed<input type="text" autoComplete="address-level2" value={customer.city} onChange={update("city")} required /></label>
           </div>
 
+          {DELIVERY_CHOICE_OPEN && (
+            <fieldset className="delivery">
+              <legend>Leveringsmåte</legend>
+              {/^\d{4}$/.test(customer.postcode) ? (
+                options.map((o) => {
+                  const cost = shippingFor(totalsFor(valid).subtotal, valid.map((i) => i.slug), o.priceOre);
+                  return (
+                    <label key={o.id} className="delivery-option">
+                      <input type="radio" name="delivery" value={o.id} checked={delivery.id === o.id} onChange={() => setDeliveryId(o.id)} />
+                      <span>
+                        <strong>{o.name}</strong>
+                        {o.description && <span className="muted small">{o.description}</span>}
+                      </span>
+                      <span>{cost === 0 ? "Gratis" : formatKr(cost)}</span>
+                    </label>
+                  );
+                })
+              ) : (
+                <p className="muted small">Fyll inn postnummeret, så ser du hvordan vi kan levere til deg.</p>
+              )}
+            </fieldset>
+          )}
+
           <div className="notice" style={{ marginTop: 8 }}>
             <strong>Sendes innen to arbeidsdager.</strong>{VIPPS_OPEN && " Med Vipps reserveres beløpet nå og trekkes når pakken sendes."} Med kort belastes du nå. Med Klarna kan du betale senere eller dele opp
             betalingen. Du kan kansellere med full refusjon frem til vi sender.
@@ -165,7 +194,7 @@ export default function CheckoutPage() {
               </div>
             );
           })}
-          <Totals items={valid} />
+          <Totals items={valid} deliveryOre={delivery.priceOre} />
           <Link href="/handlekurv" className="small" style={{ display: "inline-block", marginTop: 12 }}>Endre handlekurv</Link>
         </aside>
       </div>

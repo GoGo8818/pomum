@@ -19,8 +19,8 @@ export async function POST(req: Request) {
     if (payment.state === "AUTHORIZED" && raw) {
       const saved = JSON.parse(raw);
       if (saved.reference === ref) {
-        const order = buildOrder(saved.items);
         const customer = parseCustomer(saved.customer);
+        const order = buildOrder(saved.items, saved.delivery, customer.postcode);
         if (order.totalOre === payment.amountOre) {
           await sendEmail(
             shopEmail(),

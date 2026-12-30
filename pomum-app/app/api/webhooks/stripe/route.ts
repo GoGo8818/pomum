@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     const session = event.data.object as Stripe.Checkout.Session;
     if (session.payment_status === "paid") {
       const m = session.metadata || {};
-      const order = buildOrder(JSON.parse(m.items || "[]"));
+      const order = buildOrder(JSON.parse(m.items || "[]"), m.delivery, m.postcode);
       const customer = parseCustomer({ ...m, email: session.customer_details?.email || session.customer_email });
       await sendEmail(
         shopEmail(),
