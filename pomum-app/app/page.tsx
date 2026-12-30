@@ -2,6 +2,7 @@ import Link from "next/link";
 import { products } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductImage } from "@/components/ProductImage";
+import { recipes, recipeMeta } from "@/lib/recipes";
 import { SITE, fill } from "@/lib/config";
 
 // Tekstene redigeres i content/site.json (redigeringspanelet: /admin → Nettsiden → Forside).
@@ -9,6 +10,7 @@ const dots = ["var(--pomegranate)", "var(--saffron)", "var(--pistachio)"];
 
 export default function Home() {
   const home = SITE.home;
+  const recipe = recipes[0]; // Den øverste oppskriften vises på forsiden
   return (
     <>
       <section className="hero">
@@ -46,6 +48,28 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {recipe && (
+        <section className="section">
+          <div className="wrap recipe-feature">
+            {recipe.image && (
+              <Link href={`/oppskrifter/${recipe.slug}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={recipe.image} alt={recipe.name} loading="lazy" />
+              </Link>
+            )}
+            <div>
+              <h2>{recipe.name}</h2>
+              <p className="muted">{recipeMeta(recipe)}</p>
+              <p>{recipe.short}</p>
+              <div className="hero-actions">
+                <Link href={`/oppskrifter/${recipe.slug}`} className="btn">Se oppskriften</Link>
+                {recipes.length > 1 && <Link href="/oppskrifter" className="btn btn-ghost">Alle oppskrifter</Link>}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {home.values?.length > 0 && (
         <section className="section">

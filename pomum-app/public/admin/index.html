@@ -72,6 +72,41 @@
             }]
           },
           {
+            name: "oppskrifter",
+            label: "Oppskrifter",
+            files: [{
+              name: "recipes",
+              label: "Alle oppskrifter",
+              file: "pomum-app/content/recipes.json",
+              fields: [
+                { label: "Overskrift på siden", name: "title", widget: "string" },
+                { label: "Ingress", name: "lead", widget: "string", required: false },
+                { label: "Oppskrifter", name: "recipes", label_singular: "oppskrift", widget: "list", add_to_top: true,
+                  summary: "{{fields.name}}", hint: "Den øverste oppskriften vises på forsiden.", fields: [
+                  { label: "Vis på nettsiden", name: "active", widget: "boolean", default: true },
+                  { label: "Navn", name: "name", widget: "string" },
+                  { label: "Nettadresse", name: "slug", widget: "string",
+                    pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Bare små bokstaver a-z, tall og bindestrek"],
+                    hint: "F.eks. ruccola-med-granateplesaus. Uten æ, ø, å og mellomrom. Må være ulik for hver oppskrift." },
+                  { label: "Bilde", name: "image", widget: "image", required: false, hint: "Stående bilde (jpg) fungerer best." },
+                  { label: "Kort beskrivelse", name: "short", widget: "text" },
+                  { label: "Antall personer", name: "servings", widget: "number", value_type: "int", min: 1, default: 2 },
+                  { label: "Minutter", name: "minutes", widget: "number", value_type: "int", min: 1 },
+                  { label: "Ingredienser", name: "ingredients", label_singular: "ingrediens", widget: "list",
+                    field: { label: "Ingrediens", name: "item", widget: "string" } },
+                  { label: "Slik gjør du", name: "steps", label_singular: "steg", widget: "list",
+                    field: { label: "Steg", name: "step", widget: "text" } },
+                  { label: "Tips", name: "tip", widget: "text", required: false },
+                  { label: "Produkt i oppskriften", name: "product", widget: "select", required: false, options: [
+                    { label: "Safran", value: "safran" },
+                    { label: "Granateplesaus", value: "granateplemelasse" },
+                    { label: "Pistasjsmør", value: "pistasjsmor" }
+                  ]}
+                ]}
+              ]
+            }]
+          },
+          {
             name: "nettsiden",
             label: "Nettsiden",
             files: [{

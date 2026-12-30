@@ -1,0 +1,29 @@
+{
+  "title": "Oppskrifter",
+  "lead": "Enkel mat med det lille ekstra.",
+  "recipes": [
+    {
+      "active": true,
+      "name": "Ruccola med granateplesaus",
+      "slug": "ruccola-med-granateplesaus",
+      "image": "/bilder/ruccola-granateplesaus.jpg",
+      "short": "Fem ingredienser og fem minutter. God ved siden av biff eller kylling, eller helt alene.",
+      "servings": 2,
+      "minutes": 5,
+      "ingredients": [
+        "75 g ruccola",
+        "2 ss granateplesaus",
+        "½ dl granateplekjerner",
+        "Flaksalt",
+        "Nykvernet pepper"
+      ],
+      "steps": [
+        "Legg ruccolaen løst i en vid skål.",
+        "Drypp granateplesausen over i tynne striper med en teskje.",
+        "Ha på flaksalt, pepper og granateplekjerner. Server med en gang."
+      ],
+      "tip": "Legg en burrata på toppen hvis du vil ha en mer mettende salat.",
+      "product": "granateplemelasse"
+    }
+  ]
+}

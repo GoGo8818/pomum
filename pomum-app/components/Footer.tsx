@@ -20,6 +20,7 @@ export function Footer() {
         </div>
         <div>
           <h4>Pomum</h4>
+          <Link href="/oppskrifter">Oppskrifter</Link>
           <Link href="/om-oss">Om oss</Link>
           <Link href="/kontakt">Kontakt</Link>
           <Link href="/bedrift">Bedrifter</Link>

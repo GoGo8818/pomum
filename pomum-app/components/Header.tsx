@@ -21,6 +21,7 @@ export function Header() {
           </Link>
           <nav className={`nav ${open ? "nav-open" : ""}`} onClick={() => setOpen(false)}>
             <Link href="/produkter">Produkter</Link>
+            <Link href="/oppskrifter">Oppskrifter</Link>
             <Link href="/om-oss">Om oss</Link>
             <Link href="/bedrift">Til bedrift</Link>
             <Link href="/kontakt">Kontakt</Link>

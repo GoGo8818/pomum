@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products, getProduct, formatKr } from "@/lib/products";
+import { recipes } from "@/lib/recipes";
 import { ProductGallery } from "@/components/ProductGallery";
 import { AddToCart } from "@/components/AddToCart";
 import { TrackView } from "@/components/TrackView";
@@ -34,6 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProductPage({ params }: Props) {
   const product = getProduct((await params).slug);
   if (!product) notFound();
+
+  const productRecipes = recipes.filter((r) => r.product === product.slug);
 
   const site = process.env.NEXT_PUBLIC_SITE_URL || "https://pomum.no";
   // Produktdata som søkemotorer og annonseverktøy (f.eks. Pejd) kan lese
@@ -105,6 +108,11 @@ export default async function ProductPage({ params }: Props) {
                 <li key={i}>{u}</li>
               ))}
             </ol>
+            {productRecipes.map((r) => (
+              <p key={r.slug} style={{ marginTop: 12 }}>
+                Oppskrift: <Link href={`/oppskrifter/${r.slug}`}>{r.name}</Link>
+              </p>
+            ))}
           </details>
           <details>
             <summary>Ingredienser og allergener</summary>
