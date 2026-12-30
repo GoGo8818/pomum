@@ -6,8 +6,9 @@
       "active": false,
       "name": "Safrankake med pistasjsmør",
       "slug": "safrankake-med-pistasjsmor",
-      "image": "/bilder/safran-pistasjkake-roere.jpg",
+      "image": "/bilder/safran-pistasjkake.jpg",
       "gallery": [
+        "/bilder/safran-pistasjkake-oppskaaret.jpg",
         "/bilder/safran-pistasjkake-morter.jpg",
         "/bilder/safran-pistasjkake-hvit-sjokolade.jpg",
         "/bilder/safran-pistasjkake-roere.jpg"
@@ -32,9 +33,9 @@
         "Knus safranen i en morter.",
         "Smelt smøret på lav varme. Rør inn safranen, ta kjelen av platen og smelt sjokoladen i det varme smøret. La det stå i 5 minutter.",
         "Visp egg og sukker lett sammen. Rør det inn i kjelen, og vend inn mel og salt.",
-        "Hell røren i formen. Drypp pistasjsmøret over, og dra en kniv gjennom så det blir striper. Strø på pistasjnøttene.",
+        "Hell røren i formen. Drypp pistasjsmøret over, og dra en kniv gjennom så det blir striper.",
         "Stek midt i ovnen i 25–30 minutter. Kaken skal være fast i kanten og litt bløt i midten.",
-        "La kaken bli helt kald i formen før du skjærer den."
+        "La kaken bli helt kald i formen. Skjær den i biter, og pynt med hakkede pistasjnøtter og noen safrantråder."
       ],
       "tip": "Kaken er enda bedre dagen etter. Inneholder nøtter, egg, melk og hvete.",
       "product": "safran"
