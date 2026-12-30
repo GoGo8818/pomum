@@ -20,7 +20,7 @@
       {
         "id": "hentested",
         "active": true,
-        "name": "Hentested i nærheten",
+        "name": "Posten: hentested i nærheten",
         "description": "Hentes på posten eller i butikk.",
         "priceKr": 99,
         "postcodes": ""
@@ -28,8 +28,8 @@
       {
         "id": "hjem",
         "active": false,
-        "name": "Levert hjem på kvelden",
-        "description": "Leveres på døren.",
+        "name": "Helthjem: levert på døren",
+        "description": "Leveres hjem til deg.",
         "priceKr": 129,
         "postcodes": "0001-1299"
       }

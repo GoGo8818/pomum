@@ -8,7 +8,7 @@ type Extra = { id: string; active: boolean; name: string; description?: string; 
 
 export const STANDARD_DELIVERY: DeliveryOption = {
   id: "standard",
-  name: "I postkassen",
+  name: "Posten: i postkassen",
   description: "Får pakken ikke plass, sendes den til nærmeste hentested.",
   priceOre: SHIPPING_ORE,
 };
