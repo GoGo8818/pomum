@@ -3,12 +3,13 @@
 import { getProduct, formatKr, products } from "@/lib/products";
 import { useCart } from "@/components/CartProvider";
 import { shippingFor } from "@/lib/order";
-import { SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE, VAT_REGISTERED } from "@/lib/config";
+import { STANDARD_DELIVERY, DELIVERY_CHOICE_OPEN, type DeliveryOption } from "@/lib/delivery";
+import { FREE_SHIPPING_THRESHOLD_ORE, VAT_REGISTERED } from "@/lib/config";
 import type { CartItem } from "@/lib/order";
 
-export function totalsFor(items: CartItem[], deliveryOre: number = SHIPPING_ORE) {
+export function totalsFor(items: CartItem[], delivery: DeliveryOption = STANDARD_DELIVERY) {
   const subtotal = items.reduce((s, i) => s + (getProduct(i.slug)?.priceOre ?? 0) * i.qty, 0);
-  const shipping = shippingFor(subtotal, items.map((i) => i.slug), deliveryOre);
+  const shipping = shippingFor(subtotal, items.map((i) => i.slug), delivery);
   return { subtotal, shipping, total: subtotal + shipping };
 }
 
@@ -48,8 +49,8 @@ function describe(slugs: string[]): string {
   return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} og ${parts[parts.length - 1]}` : parts[0];
 }
 
-export function Totals({ items, deliveryOre = SHIPPING_ORE }: { items: CartItem[]; deliveryOre?: number }) {
-  const { subtotal, shipping, total } = totalsFor(items, deliveryOre);
+export function Totals({ items, delivery = STANDARD_DELIVERY }: { items: CartItem[]; delivery?: DeliveryOption }) {
+  const { subtotal, shipping, total } = totalsFor(items, delivery);
   const left = totalsFor(items).shipping === 0 ? 0 : FREE_SHIPPING_THRESHOLD_ORE - subtotal;
   const { add } = useCart();
   const suggestion = freeShippingSuggestion(items, left);
@@ -59,14 +60,14 @@ export function Totals({ items, deliveryOre = SHIPPING_ORE }: { items: CartItem[
         <div style={{ display: "block" }}>
           <span className="small">
             {suggestion.length > 0
-              ? <>Legg til {describe(suggestion)}, så slipper du frakt.{" "}
+              ? <>Legg til {describe(suggestion)}, {DELIVERY_CHOICE_OPEN ? "så er frakt i postkassen gratis." : "så slipper du frakt."}{" "}
                   <button type="button" className="link-button small" onClick={() => suggestion.forEach((s) => add(s))}>Legg til</button></>
-              : <>Handle for {formatKr(left)} til, så får du gratis frakt.</>}
+              : <>Handle for {formatKr(left)} til, {DELIVERY_CHOICE_OPEN ? "så er frakt i postkassen gratis." : "så får du gratis frakt."}</>}
           </span>
           <div className="progress"><span style={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD_ORE) * 100)}%` }} /></div>
         </div>
       ) : (
-        <div className="small" style={{ color: "#4d6a1f" }}>{shipping === 0 ? "Du har gratis frakt ✓" : "Du betaler bare mellomlegget for frakten ✓"}</div>
+        <div className="small" style={{ color: "#4d6a1f" }}>{shipping === 0 ? "Du har gratis frakt ✓" : "Frakt i postkassen er gratis for deg ✓"}</div>
       )}
       <div><span>Varer</span><span>{formatKr(subtotal)}</span></div>
       <div><span>Frakt</span><span>{shipping === 0 ? "Gratis" : formatKr(shipping)}</span></div>

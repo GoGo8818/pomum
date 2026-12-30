@@ -1,3 +1,4 @@
+import { DELIVERY_CHOICE_OPEN } from "@/lib/delivery";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -67,7 +68,7 @@ export default async function ProductPage({ params }: Props) {
         <h1 style={{ marginTop: 16 }}>{product.name}</h1>
         <p className="muted" style={{ margin: 0 }}>{product.tagline} · {product.size}</p>
         <p className="pdp-price">{formatKr(product.priceOre)}</p>
-        <p className="muted small">{VAT_REGISTERED ? "Inkl. 15 % mva. " : ""}Gratis frakt over {formatKr(FREE_SHIPPING_THRESHOLD_ORE)}.</p>
+        <p className="muted small">{VAT_REGISTERED ? "Inkl. 15 % mva. " : ""}Gratis frakt {DELIVERY_CHOICE_OPEN && "i postkassen "}over {formatKr(FREE_SHIPPING_THRESHOLD_ORE)}.</p>
         <p style={{ marginTop: 20 }}>{product.short}</p>
 
         <AddToCart slug={product.slug} />

@@ -47,8 +47,8 @@ export default function CheckoutPage() {
       return;
     }
     setBusy(method);
-    track("InitiateCheckout", { content_ids: valid.map((i) => i.slug), num_items: valid.reduce((s, i) => s + i.qty, 0), value: totalsFor(valid, delivery.priceOre).total / 100, currency: "NOK" });
-    try { sessionStorage.setItem("pomum_last_order_value", String(totalsFor(valid, delivery.priceOre).total / 100)); sessionStorage.setItem("pomum_last_order_ids", JSON.stringify(valid.map((i) => i.slug))); } catch {}
+    track("InitiateCheckout", { content_ids: valid.map((i) => i.slug), num_items: valid.reduce((s, i) => s + i.qty, 0), value: totalsFor(valid, delivery).total / 100, currency: "NOK" });
+    try { sessionStorage.setItem("pomum_last_order_value", String(totalsFor(valid, delivery).total / 100)); sessionStorage.setItem("pomum_last_order_ids", JSON.stringify(valid.map((i) => i.slug))); } catch {}
     try {
       const res = await fetch(`/api/checkout/${method === "vipps" ? "vipps" : "stripe"}`, {
         method: "POST",
@@ -136,7 +136,7 @@ export default function CheckoutPage() {
               <legend>Leveringsmåte</legend>
               {/^\d{4}$/.test(customer.postcode) ? (
                 options.map((o) => {
-                  const cost = shippingFor(totalsFor(valid).subtotal, valid.map((i) => i.slug), o.priceOre);
+                  const cost = shippingFor(totalsFor(valid).subtotal, valid.map((i) => i.slug), o);
                   return (
                     <label key={o.id} className="delivery-option">
                       <input type="radio" name="delivery" value={o.id} checked={delivery.id === o.id} onChange={() => setDeliveryId(o.id)} />
@@ -194,7 +194,7 @@ export default function CheckoutPage() {
               </div>
             );
           })}
-          <Totals items={valid} deliveryOre={delivery.priceOre} />
+          <Totals items={valid} delivery={delivery} />
           <Link href="/handlekurv" className="small" style={{ display: "inline-block", marginTop: 12 }}>Endre handlekurv</Link>
         </aside>
       </div>

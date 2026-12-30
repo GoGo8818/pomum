@@ -1,6 +1,6 @@
 import { getProduct, formatKr } from "./products";
-import { SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE, VAT_REGISTERED } from "./config";
-import { DELIVERY_CHOICE_OPEN, findDelivery } from "./delivery";
+import { FREE_SHIPPING_THRESHOLD_ORE, VAT_REGISTERED } from "./config";
+import { DELIVERY_CHOICE_OPEN, STANDARD_DELIVERY, findDelivery, type DeliveryOption } from "./delivery";
 
 export type CartItem = { slug: string; qty: number };
 
@@ -31,11 +31,11 @@ export type Order = {
   totalOre: number;
 };
 
-/** Ved gratis frakt er standardfrakten gratis. For dyrere levering betaler kunden bare mellomlegget. */
-export function shippingFor(subtotalOre: number, slugs: string[] = [], deliveryOre: number = SHIPPING_ORE): number {
+/** Gratis frakt gjelder bare standardfrakten (i postkassen). Andre leveringsmåter koster alltid full pris. */
+export function shippingFor(subtotalOre: number, slugs: string[] = [], delivery: DeliveryOption = STANDARD_DELIVERY): number {
   if (subtotalOre <= 0) return 0;
   const free = subtotalOre >= FREE_SHIPPING_THRESHOLD_ORE || slugs.some((s) => getProduct(s)?.freeShipping);
-  return free ? Math.max(0, deliveryOre - SHIPPING_ORE) : deliveryOre;
+  return free && delivery.id === STANDARD_DELIVERY.id ? 0 : delivery.priceOre;
 }
 
 /** Bygger ordren på serveren fra katalogen, aldri fra priser sendt av nettleseren. */
@@ -60,7 +60,7 @@ export function buildOrder(items: unknown, deliveryId?: unknown, postcode = ""):
   const subtotalOre = lines.reduce((s, l) => s + l.totalOre, 0);
   const delivery = findDelivery(deliveryId, postcode);
   if (!delivery) throw new Error("Leveringsmåten er ikke tilgjengelig for postnummeret. Velg en annen.");
-  const shippingOre = shippingFor(subtotalOre, lines.map((l) => l.slug), delivery.priceOre);
+  const shippingOre = shippingFor(subtotalOre, lines.map((l) => l.slug), delivery);
   return {
     lines,
     subtotalOre,

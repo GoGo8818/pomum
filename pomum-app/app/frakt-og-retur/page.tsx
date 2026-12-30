@@ -15,7 +15,7 @@ export default function ShippingPage() {
       <ul>
         <li>Vi sender til hele Norge.</li>
         <li>Frakt koster {DELIVERY_CHOICE_OPEN && "fra "}{formatKr(SHIPPING_ORE)}.{DELIVERY_CHOICE_OPEN && " Du velger leveringsmåte i kassen."}</li>
-        <li>Gratis frakt når du handler for {formatKr(FREE_SHIPPING_THRESHOLD_ORE)} eller mer.</li>
+        <li>Gratis frakt {DELIVERY_CHOICE_OPEN && "i postkassen "}når du handler for {formatKr(FREE_SHIPPING_THRESHOLD_ORE)} eller mer.</li>
         <li>Pakken sendes som brev eller pakke i postkassen når den får plass, ellers til nærmeste hentested.</li>
       </ul>
 

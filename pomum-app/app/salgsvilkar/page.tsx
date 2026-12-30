@@ -29,7 +29,7 @@ export default function TermsPage() {
       <h2>3. Pris</h2>
       <p>
         Oppgitt pris er totalprisen kjøper skal betale, inkludert eventuelle avgifter. Frakt er {DELIVERY_CHOICE_OPEN && "fra "}{formatKr(SHIPPING_ORE)} per bestilling og
-        gratis for bestillinger over {formatKr(FREE_SHIPPING_THRESHOLD_ORE)}. Fraktkostnaden vises i {DELIVERY_CHOICE_OPEN ? "kassen" : "handlekurven"} før kjøpet bekreftes.
+        gratis {DELIVERY_CHOICE_OPEN && "i postkassen "}for bestillinger over {formatKr(FREE_SHIPPING_THRESHOLD_ORE)}. Fraktkostnaden vises i {DELIVERY_CHOICE_OPEN ? "kassen" : "handlekurven"} før kjøpet bekreftes.
       </p>
 
       <h2>4. Avtaleinngåelse</h2>
