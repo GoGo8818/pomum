@@ -1,12 +1,14 @@
 // Oppskriftene redigeres i content/recipes.json – enklest via redigeringspanelet på /admin.
 import data from "@/content/recipes.json";
 
-type RawRecipe = Partial<(typeof data.recipes)[number]>;
+type RawRecipe = Partial<(typeof data.recipes)[number]> & { gallery?: string[] };
 
 export type Recipe = {
   slug: string;
   name: string;
   image: string;
+  /** Flere bilder, vist under fremgangsmåten. */
+  gallery: string[];
   short: string;
   servings: number;
   minutes: number;
@@ -26,6 +28,7 @@ export const recipes: Recipe[] = ((data.recipes || []) as RawRecipe[])
     slug: r.slug!,
     name: r.name!,
     image: r.image || "",
+    gallery: (r.gallery || []).filter((src) => src && src !== r.image),
     short: r.short || "",
     servings: Number(r.servings) || 0,
     minutes: Number(r.minutes) || 0,

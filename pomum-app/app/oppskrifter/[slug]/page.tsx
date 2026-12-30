@@ -77,6 +77,15 @@ export default async function RecipePage({ params }: Props) {
           {recipe.steps.map((x, i) => <li key={i}>{x}</li>)}
         </ol>
 
+        {recipe.gallery.length > 0 && (
+          <div className="recipe-gallery">
+            {recipe.gallery.map((src) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={src} src={src} alt="" loading="lazy" />
+            ))}
+          </div>
+        )}
+
         {recipe.tip && <p className="notice">{recipe.tip}</p>}
 
         {product && (

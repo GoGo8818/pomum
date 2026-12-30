@@ -247,3 +247,5 @@ html { scroll-padding-top: 88px; }
 .recipe-feature { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 860px) { .recipe-feature { grid-template-columns: 1fr 1fr; gap: 64px; } }
 .recipe-feature img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius); }
+.recipe-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; margin: 0 0 28px; }
+.recipe-gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }

@@ -89,6 +89,8 @@
                     pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Bare små bokstaver a-z, tall og bindestrek"],
                     hint: "F.eks. ruccola-med-granateplesaus. Uten æ, ø, å og mellomrom. Må være ulik for hver oppskrift." },
                   { label: "Bilde", name: "image", widget: "image", required: false, hint: "Stående bilde (jpg) fungerer best." },
+                  { label: "Flere bilder", name: "gallery", widget: "list", required: false,
+                    field: { label: "Bilde", name: "src", widget: "image" } },
                   { label: "Kort beskrivelse", name: "short", widget: "text" },
                   { label: "Antall personer", name: "servings", widget: "number", value_type: "int", min: 1, default: 2 },
                   { label: "Minutter", name: "minutes", widget: "number", value_type: "int", min: 1 },

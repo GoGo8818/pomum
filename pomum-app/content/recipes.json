@@ -3,6 +3,43 @@
   "lead": "Enkel mat med det lille ekstra.",
   "recipes": [
     {
+      "active": false,
+      "name": "Safrankake med pistasjsmør",
+      "slug": "safrankake-med-pistasjsmor",
+      "image": "/bilder/safran-pistasjkake-roere.jpg",
+      "gallery": [
+        "/bilder/safran-pistasjkake-morter.jpg",
+        "/bilder/safran-pistasjkake-hvit-sjokolade.jpg",
+        "/bilder/safran-pistasjkake-roere.jpg"
+      ],
+      "short": "Myk og seig kake med safran og hvit sjokolade, og pistasjsmør i striper gjennom røren.",
+      "servings": 8,
+      "minutes": 45,
+      "ingredients": [
+        "100 g smør",
+        "100 g hvit sjokolade",
+        "0,25 g safran (en fjerdedel av glasset)",
+        "2 egg",
+        "1,5 dl sukker",
+        "1,5 dl hvetemel",
+        "1 klype salt",
+        "3 ss pistasjsmør",
+        "En liten neve pistasjnøtter",
+        "Smør og litt mel til formen"
+      ],
+      "steps": [
+        "Sett ovnen på 175 grader over- og undervarme. Legg bakepapir i bunnen av en springform på 18 cm, og smør og mel kantene.",
+        "Knus safranen i en morter.",
+        "Smelt smøret på lav varme. Rør inn safranen, ta kjelen av platen og smelt sjokoladen i det varme smøret. La det stå i 5 minutter.",
+        "Visp egg og sukker lett sammen. Rør det inn i kjelen, og vend inn mel og salt.",
+        "Hell røren i formen. Drypp pistasjsmøret over, og dra en kniv gjennom så det blir striper. Strø på pistasjnøttene.",
+        "Stek midt i ovnen i 25–30 minutter. Kaken skal være fast i kanten og litt bløt i midten.",
+        "La kaken bli helt kald i formen før du skjærer den."
+      ],
+      "tip": "Kaken er enda bedre dagen etter. Inneholder nøtter, egg, melk og hvete.",
+      "product": "safran"
+    },
+    {
       "active": true,
       "name": "Ruccola med granateplesaus",
       "slug": "ruccola-med-granateplesaus",
