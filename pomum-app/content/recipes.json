@@ -62,6 +62,93 @@
       ],
       "tip": "Legg en burrata på toppen hvis du vil ha en mer mettende salat.",
       "product": "granateplemelasse"
+    },
+    {
+      "active": false,
+      "image": "",
+      "name": "Tomatsalat med granateplesaus",
+      "slug": "tomatsalat-med-granateplesaus",
+      "short": "Vanlige tomater, uvanlig god dressing. Ferdig på ti minutter.",
+      "servings": 4,
+      "minutes": 10,
+      "ingredients": [
+        "500 g små tomater, gjerne i flere farger",
+        "1 grønn paprika",
+        "½ rødløk",
+        "50 g valnøtter",
+        "2 ss granateplesaus",
+        "3 ss olivenolje",
+        "1 ts sumak",
+        "Flaksalt"
+      ],
+      "steps": [
+        "Del tomatene i to. Skjær paprikaen og løken så tynt du kan, og legg alt på et fat.",
+        "Rør sammen granateplesaus, olivenolje, sumak og litt salt.",
+        "Drypp dressingen over. Knekk valnøttene i grove biter, strø dem på toppen, og server."
+      ],
+      "tip": "Finner du ikke sumak, bruk litt revet sitronskall. Inneholder valnøtter.",
+      "product": "granateplemelasse"
+    },
+    {
+      "active": false,
+      "image": "",
+      "name": "Lammecarré med granateplesaus",
+      "slug": "lammecarre-med-granateplesaus",
+      "short": "Tre krydder, en blank saus og et kvarter i ovnen. Søndagsmiddag som ser vanskeligere ut enn den er.",
+      "servings": 4,
+      "minutes": 40,
+      "ingredients": [
+        "2 lammecarreer med bein, ca. 400 g hver",
+        "2 ts malt spisskummen",
+        "1 ts malt koriander",
+        "½ ts malt kanel",
+        "2 ss olivenolje",
+        "Flaksalt",
+        "3 ss granateplesaus",
+        "1 ss honning",
+        "½ dl vann",
+        "1 ss kaldt smør",
+        "Granateplekjerner til pynt"
+      ],
+      "steps": [
+        "Sett ovnen på 200 grader over- og undervarme. Bland krydderne med oljen, og gni det inn i kjøttet.",
+        "Brun kjøttet i en varm panne, ca. 2 minutter på hver side. Ha på salt.",
+        "Legg det i en ildfast form, og stek midt i ovnen i ca. 15 minutter, til kjernetemperaturen er 58–60 grader. Da er det rosa.",
+        "La kjøttet hvile under folie i 8 minutter.",
+        "Kok opp granateplesaus, honning og vann i stekepannen. La det småkoke i 2–3 minutter, ta pannen av varmen, og rør inn smøret.",
+        "Skjær mellom beina, drypp sausen over, og topp med granateplekjerner."
+      ],
+      "tip": "Bruk steketermometer, for carreer varierer i størrelse. Inneholder melk.",
+      "product": "granateplemelasse"
+    },
+    {
+      "active": false,
+      "image": "",
+      "name": "Kamskjell med safran og fennikel",
+      "slug": "kamskjell-med-safran-og-fennikel",
+      "short": "Gyllen dressing, sprø fennikel og kamskjell rett fra panna. En forrett på 20 minutter.",
+      "servings": 4,
+      "minutes": 20,
+      "ingredients": [
+        "12 store kamskjell uten skall",
+        "1 fennikel",
+        "1 appelsin",
+        "1 lime",
+        "1 ss honning",
+        "1 ts hvitvinseddik",
+        "1 klype safran",
+        "Olivenolje",
+        "Flaksalt og pepper"
+      ],
+      "steps": [
+        "Smuldre safranen i en liten kjele. Ha i saften av ½ appelsin og ½ lime, honning og eddik. Varm forsiktig i 5 minutter uten at det koker.",
+        "Ta kjelen av varmen når blandingen er gyllen. Visp inn 3 ss olivenolje og litt salt.",
+        "Skjær fennikelen så tynt du kan. Vend den med resten av limesaften, 1 ss olivenolje, salt og pepper.",
+        "Tørk kamskjellene helt tørre, og ha på salt. Stek dem i olje i en veldig varm panne, 1½–2 minutter på hver side, uten å flytte på dem.",
+        "Legg kamskjellene på fennikelen, og drypp safrandressingen over. Server med en gang."
+      ],
+      "tip": "Tørre kamskjell og varm panne gir den gylne skorpen. Inneholder bløtdyr.",
+      "product": "safran"
     }
   ]
 }
