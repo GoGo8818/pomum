@@ -82,7 +82,7 @@
                 { label: "Overskrift på siden", name: "title", widget: "string" },
                 { label: "Ingress", name: "lead", widget: "string", required: false },
                 { label: "Oppskrifter", name: "recipes", label_singular: "oppskrift", widget: "list", add_to_top: true,
-                  summary: "{{fields.name}}", hint: "Den øverste oppskriften vises på forsiden.", fields: [
+                  summary: "{{fields.name}}", hint: "Alle vises i karusellen på forsiden, i denne rekkefølgen.", fields: [
                   { label: "Vis på nettsiden", name: "active", widget: "boolean", default: true },
                   { label: "Navn", name: "name", widget: "string" },
                   { label: "Nettadresse", name: "slug", widget: "string",
