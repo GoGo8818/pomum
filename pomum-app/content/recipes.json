@@ -3,18 +3,6 @@
   "lead": "Enkel mat med det lille ekstra.",
   "recipes": [
     {
-      "active": true,
-      "name": "Chiapudding med safran",
-      "slug": "chiapudding-med-safran",
-      "image": "/bilder/chiapudding-safran-granateplesaus.jpg",
-      "gallery": [
-        "/bilder/chiapudding-safran-skaal.jpg",
-        "/bilder/chiapudding-safranglass.jpg",
-        "/bilder/chiapudding-pistasj-granateple.jpg"
-      ],
-      "short": "Gyllen chiapudding som lager seg selv mens du sover. Topp den akkurat som du vil.",
-      "servings": 4,
-      "minutes": 20,
       "ingredients": [
         "1 klype safran (ca. ¼ ts)",
         "2 ss varmt vann, eller en isbit",
@@ -24,29 +12,28 @@
         "Litt vaniljefrø, eventuelt 1 ts vaniljesukker",
         "Topping etter eget ønske: pistasjnøtter, pistasjsmør, honning, granateplesaus eller granateplekjerner"
       ],
+      "active": true,
+      "servings": 4,
       "steps": [
         "Støt safranen i en morter. Hell over det varme vannet, og la den trekke i 15 minutter. Eller legg safranen på en isbit, og la den trekke til isen har smeltet.",
         "Varm melken til den er lunken, da blander chiafrøene seg bedre. Rør inn honning, vanilje og safranvannet. Visp inn chiafrøene, og havregrynene hvis du bruker det.",
         "Sett bollen i kjøleskapet over natta. Rør et par ganger den første timen, så chiafrøene ikke klumper seg.",
         "Fordel i skåler. Topp som du vil, for eksempel med pistasj eller pistasjsmør, litt honning og granateplesaus eller granateplekjerner."
       ],
+      "name": "Chiapudding med safran",
+      "slug": "chiapudding-med-safran",
+      "product": "safran",
+      "gallery": [
+        "/bilder/chiapudding-safran-skaal.jpg",
+        "/bilder/chiapudding-safranglass.jpg",
+        "/bilder/chiapudding-pistasj-granateple.jpg"
+      ],
       "tip": "Ble den for tykk, rør inn en skvett melk. Inneholder melk hvis du bruker kumelk, og nøtter hvis du bruker mandelmelk, pistasj eller pistasjsmør. Havregryn kan inneholde gluten, og pistasjsmøret kan ha spor av peanøtter, sesam og gluten.",
-      "product": "safran"
+      "image": "/bilder/chiapudding-safran-granateplesaus.jpg",
+      "short": "Gyllen chiapudding som lager seg selv mens du sover. Topp den akkurat som du vil.",
+      "minutes": 20
     },
     {
-      "active": true,
-      "name": "Safrankake med pistasjsmør",
-      "slug": "safrankake-med-pistasjsmor",
-      "image": "/bilder/safrankake-med-duk.jpg",
-      "gallery": [
-        "/bilder/safran-pistasjkake.jpg",
-        "/bilder/safran-pistasjkake-morter.jpg",
-        "/bilder/safran-pistasjkake-hvit-sjokolade.jpg",
-        "/bilder/safran-pistasjkake-glatt-roere.jpg"
-      ],
-      "short": "Myk og seig kake med safran og hvit sjokolade, og tynne striper av pistasjsmør.",
-      "servings": 8,
-      "minutes": 45,
       "ingredients": [
         "150 g smør",
         "150 g hvit sjokolade",
@@ -59,6 +46,8 @@
         "Noen safrantråder til pynt",
         "Smør og litt mel til formen"
       ],
+      "active": true,
+      "servings": 8,
       "steps": [
         "Sett ovnen på 175 grader over- og undervarme. Legg bakepapir i bunnen av en springform på 18 cm, og smør og mel kantene.",
         "Knus safranen i en morter.",
@@ -68,44 +57,48 @@
         "Stek midt i ovnen i 20–25 minutter. Kaken skal være fast i kanten og litt bløt i midten.",
         "La kaken bli helt kald i formen. Skjær den i biter, og pynt med hakkede pistasjnøtter og noen safrantråder."
       ],
+      "name": "Safrankake med pistasjsmør",
+      "slug": "safrankake-med-pistasjsmor",
+      "product": "safran",
+      "gallery": [
+        "/bilder/safran-pistasjkake.jpg",
+        "/bilder/safran-pistasjkake-morter.jpg",
+        "/bilder/safran-pistasjkake-hvit-sjokolade.jpg",
+        "/bilder/safran-pistasjkake-glatt-roere.jpg"
+      ],
       "tip": "Kaken er enda bedre dagen etter. Inneholder nøtter, egg, melk og hvete.",
-      "product": "safran"
+      "image": "/bilder/safrankake-med-duk.jpg",
+      "short": "Myk og seig kake med safran og hvit sjokolade, og tynne striper av pistasjsmør.",
+      "minutes": 45
     },
     {
-      "active": true,
-      "name": "Ruccola med granateplesaus",
-      "slug": "ruccola-med-granateplesaus",
-      "image": "/bilder/ruccolasalat-ovenfra.jpg",
-      "short": "Fem ingredienser og fem minutter. God ved siden av biff eller kylling, eller helt alene.",
-      "servings": 2,
-      "minutes": 5,
       "ingredients": [
         "75 g ruccola",
-        "2 ss granateplesaus",
+        "Granateplesaus etter smak, ca. 2 ss",
         "½ dl granateplekjerner",
         "Flaksalt",
         "Nykvernet pepper"
       ],
+      "active": true,
+      "servings": 2,
       "steps": [
         "Legg ruccolaen løst i en vid skål.",
         "Drypp granateplesausen over i tynne striper med en teskje.",
         "Ha på flaksalt, pepper og granateplekjerner. Server med en gang."
       ],
-      "tip": "Legg en burrata på toppen hvis du vil ha en mer mettende salat.",
+      "name": "Ruccola med granateplesaus",
+      "slug": "ruccola-med-granateplesaus",
       "product": "granateplemelasse",
       "gallery": [
         "/bilder/ruccolasalat-glass.jpg",
         "/bilder/granateplesaus-linduk.jpg"
-      ]
+      ],
+      "tip": "Vil du ha en mer mettende salat, topp den med ost. Stekt halloumi, burrata, feta og chevre er alle gode til.",
+      "image": "/bilder/ruccolasalat-ovenfra.jpg",
+      "short": "Fem ingredienser og fem minutter. God ved siden av biff eller kylling, eller helt alene.",
+      "minutes": 5
     },
     {
-      "active": false,
-      "image": "",
-      "name": "Tomatsalat med granateplesaus",
-      "slug": "tomatsalat-med-granateplesaus",
-      "short": "Vanlige tomater, uvanlig god dressing. Ferdig på ti minutter.",
-      "servings": 4,
-      "minutes": 10,
       "ingredients": [
         "500 g små tomater, gjerne i flere farger",
         "1 grønn paprika",
@@ -116,22 +109,22 @@
         "1 ts sumak",
         "Flaksalt"
       ],
+      "active": false,
+      "servings": 4,
       "steps": [
         "Del tomatene i to. Skjær paprikaen og løken så tynt du kan, og legg alt på et fat.",
         "Rør sammen granateplesaus, olivenolje, sumak og litt salt.",
         "Drypp dressingen over. Knekk valnøttene i grove biter, strø dem på toppen, og server."
       ],
+      "name": "Tomatsalat med granateplesaus",
+      "slug": "tomatsalat-med-granateplesaus",
+      "product": "granateplemelasse",
       "tip": "Finner du ikke sumak, bruk litt revet sitronskall. Inneholder valnøtter.",
-      "product": "granateplemelasse"
+      "image": "",
+      "short": "Vanlige tomater, uvanlig god dressing. Ferdig på ti minutter.",
+      "minutes": 10
     },
     {
-      "active": false,
-      "image": "",
-      "name": "Lammecarré med granateplesaus",
-      "slug": "lammecarre-med-granateplesaus",
-      "short": "Mørk, blank glasering som stekes inn i kjøttet. Søndagsmiddag som ser vanskeligere ut enn den er.",
-      "servings": 4,
-      "minutes": 40,
       "ingredients": [
         "2 lammecarreer med bein, ca. 400 g hver",
         "2 ts malt spisskummen",
@@ -143,6 +136,8 @@
         "Flaksalt",
         "Litt frisk timian"
       ],
+      "active": false,
+      "servings": 4,
       "steps": [
         "Sett ovnen på 200 grader over- og undervarme. Bland krydderne med oljen, og gni det inn i kjøttet.",
         "Rør sammen granateplesaus og honning. Sett av en tredel til servering.",
@@ -151,17 +146,15 @@
         "Stek midt i ovnen i ca. 15 minutter, til kjernetemperaturen er 58–60 grader. Pensle en gang til halvveis.",
         "La kjøttet hvile i 8 minutter. Skjær mellom beina, drypp over sausen du satte av, og topp med timian og flaksalt."
       ],
+      "name": "Lammecarré med granateplesaus",
+      "slug": "lammecarre-med-granateplesaus",
+      "product": "granateplemelasse",
       "tip": "Bruk steketermometer, for carreer varierer i størrelse. Blir glaseringen for mørk, legg folie løst over.",
-      "product": "granateplemelasse"
+      "image": "",
+      "short": "Mørk, blank glasering som stekes inn i kjøttet. Søndagsmiddag som ser vanskeligere ut enn den er.",
+      "minutes": 40
     },
     {
-      "active": false,
-      "image": "",
-      "name": "Kamskjell med safran og fennikel",
-      "slug": "kamskjell-med-safran-og-fennikel",
-      "short": "Gyllen dressing, sprø fennikel og kamskjell rett fra panna. En forrett på 20 minutter.",
-      "servings": 4,
-      "minutes": 20,
       "ingredients": [
         "12 store kamskjell uten skall",
         "1 fennikel",
@@ -173,6 +166,8 @@
         "Olivenolje",
         "Flaksalt og pepper"
       ],
+      "active": false,
+      "servings": 4,
       "steps": [
         "Smuldre safranen i en liten kjele. Ha i saften av ½ appelsin og ½ lime, honning og eddik. Varm forsiktig i 5 minutter uten at det koker.",
         "Ta kjelen av varmen når blandingen er gyllen. Visp inn 3 ss olivenolje og litt salt.",
@@ -180,8 +175,13 @@
         "Tørk kamskjellene helt tørre, og ha på salt. Stek dem i olje i en veldig varm panne, 1½–2 minutter på hver side, uten å flytte på dem.",
         "Legg kamskjellene på fennikelen, og drypp safrandressingen over. Server med en gang."
       ],
+      "name": "Kamskjell med safran og fennikel",
+      "slug": "kamskjell-med-safran-og-fennikel",
+      "product": "safran",
       "tip": "Tørre kamskjell og varm panne gir den gylne skorpen. Inneholder bløtdyr.",
-      "product": "safran"
+      "image": "",
+      "short": "Gyllen dressing, sprø fennikel og kamskjell rett fra panna. En forrett på 20 minutter.",
+      "minutes": 20
     }
   ]
 }
