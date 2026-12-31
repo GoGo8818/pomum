@@ -3,7 +3,7 @@
   "lead": "Enkel mat med det lille ekstra.",
   "recipes": [
     {
-      "active": false,
+      "active": true,
       "name": "Chiapudding med safran",
       "slug": "chiapudding-med-safran",
       "image": "/bilder/chiapudding-med-safran.jpg",
@@ -21,7 +21,7 @@
         "3,5 dl melk eller mandelmelk",
         "1,2 dl chiafrø",
         "1–2 ss honning",
-        "1 ts vaniljeekstrakt",
+        "Litt vaniljefrø, eventuelt 1 ts vaniljesukker",
         "Granateplekjerner, pistasjnøtter og honning til topping"
       ],
       "steps": [
