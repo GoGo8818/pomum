@@ -22,6 +22,10 @@ export type Product = {
   gallery: string[];
   guideTitle: string;
   guide: { title: string; text: string }[];
+  /** Kort film over kvalitetsguiden. */
+  video: string;
+  videoPoster: string;
+  videoText: string;
   illustration: "saffron" | "molasses";
   /** Pakke med flere produkter – foreslås ikke som fraktfyll. */
   bundle: boolean;
@@ -47,6 +51,9 @@ function toProduct(p: RawProduct): Product {
     gallery: [p.image, ...((p as { gallery?: string[] }).gallery || [])].filter(Boolean) as string[],
     guideTitle: (p as { guideTitle?: string }).guideTitle || "",
     guide: ((p as { guide?: { title: string; text: string }[] }).guide || []).filter((g) => g && g.text),
+    video: (p as { video?: string }).video || "",
+    videoPoster: (p as { videoPoster?: string }).videoPoster || "",
+    videoText: (p as { videoText?: string }).videoText || "",
     illustration: p.illustration === "molasses" ? "molasses" : "saffron",
     bundle: !!(p as { bundle?: boolean }).bundle,
     freeShipping: !!(p as { freeShipping?: boolean }).freeShipping,

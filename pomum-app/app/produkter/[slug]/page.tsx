@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { products, getProduct, formatKr } from "@/lib/products";
 import { recipes } from "@/lib/recipes";
 import { ProductGallery } from "@/components/ProductGallery";
+import { ProductVideo } from "@/components/ProductVideo";
 import { AddToCart } from "@/components/AddToCart";
 import { TrackView } from "@/components/TrackView";
 import { VAT_REGISTERED, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
@@ -85,6 +86,10 @@ export default async function ProductPage({ params }: Props) {
             <p key={i}>{d}</p>
           ))}
         </div>
+
+        {product.video && (
+          <ProductVideo src={product.video} poster={product.videoPoster} text={product.videoText} />
+        )}
 
         {product.guide.length > 0 && (
           <section className="guide">

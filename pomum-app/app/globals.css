@@ -121,6 +121,9 @@ p { margin: 0 0 1em; }
 .gallery-thumb { padding: 0; border: 1px solid transparent; border-radius: 10px; overflow: hidden; background: none; cursor: pointer; opacity: .7; transition: opacity .2s, border-color .2s; }
 .gallery-thumb img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .gallery-thumb:hover, .gallery-thumb.is-active { opacity: 1; border-color: var(--espresso); }
+.product-video { margin: 32px 0 0; max-width: 420px; }
+.product-video video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); background: var(--paper); }
+.product-video figcaption { margin-top: 10px; }
 .guide { margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(39,27,18,.12); }
 .guide-title { font-size: 1.6rem; margin: 0 0 18px; }
 .guide dl { margin: 0; display: grid; gap: 18px; }

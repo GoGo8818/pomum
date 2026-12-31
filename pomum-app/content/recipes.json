@@ -75,7 +75,7 @@
       "active": true,
       "name": "Ruccola med granateplesaus",
       "slug": "ruccola-med-granateplesaus",
-      "image": "/bilder/ruccola-med-granateplesaus.jpg",
+      "image": "/bilder/ruccolasalat-ovenfra.jpg",
       "short": "Fem ingredienser og fem minutter. God ved siden av biff eller kylling, eller helt alene.",
       "servings": 2,
       "minutes": 5,
@@ -92,7 +92,11 @@
         "Ha på flaksalt, pepper og granateplekjerner. Server med en gang."
       ],
       "tip": "Legg en burrata på toppen hvis du vil ha en mer mettende salat.",
-      "product": "granateplemelasse"
+      "product": "granateplemelasse",
+      "gallery": [
+        "/bilder/ruccolasalat-glass.jpg",
+        "/bilder/granateplesaus-linduk.jpg"
+      ]
     },
     {
       "active": false,
