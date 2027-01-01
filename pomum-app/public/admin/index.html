@@ -145,6 +145,15 @@
                   { label: "Stripe øverst på siden", name: "banner", widget: "string", hint: "Skriv {sending} for å vise sendedatoen." },
                   { label: "Fraktpris (kr)", name: "shippingKr", widget: "number", value_type: "float" },
                   { label: "Gratis frakt fra (kr)", name: "freeShippingFromKr", widget: "number", value_type: "float" },
+                  { label: "Vi kjører selv (Oslo vest)", name: "localDelivery", widget: "object", required: false, fields: [
+                    { label: "Vis denne", name: "active", widget: "boolean", required: false },
+                    { label: "Navn i kassen", name: "name", widget: "string" },
+                    { label: "Forklaring i kassen", name: "description", widget: "string", required: false },
+                    { label: "Pris (kr)", name: "priceKr", widget: "number", value_type: "float", min: 0 },
+                    { label: "Postnumre vi kjører til", name: "postcodes", widget: "string", hint: "F.eks. 0250-0287, 0350-0383. Tomt = av." },
+                    { label: "Overskrift på nettsiden", name: "textTitle", widget: "string", required: false },
+                    { label: "Tekst på nettsiden", name: "text", widget: "string", required: false }
+                  ]},
                   { label: "La kunden velge leveringsmåte", name: "deliveryChoiceOpen", widget: "boolean", required: false,
                     hint: "Slå på først når fraktavtalene er klare. Av = alle betaler fraktprisen over." },
                   { label: "Ekstra leveringsmåter", name: "extraDelivery", widget: "list", required: false, summary: "{{fields.name}}", fields: [

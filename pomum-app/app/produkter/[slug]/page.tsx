@@ -7,6 +7,7 @@ import { recipes } from "@/lib/recipes";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductVideo } from "@/components/ProductVideo";
 import { AddToCart } from "@/components/AddToCart";
+import { LocalDelivery } from "@/components/LocalDelivery";
 import { TrackView } from "@/components/TrackView";
 import { VAT_REGISTERED, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
 
@@ -84,6 +85,8 @@ export default async function ProductPage({ params }: Props) {
             Vil du smake alle tre? <Link href={`/produkter/${pack.slug}`} style={{ textDecoration: "underline" }}>{pack.name}</Link> koster {formatKr(pack.priceOre)}, med fri frakt.
           </p>
         )}
+
+        <LocalDelivery />
 
         <div className="notice">
           Sendes fra oss innen to arbeidsdager, med en liten hilsen i esken.

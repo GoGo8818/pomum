@@ -65,7 +65,7 @@ export function buildOrder(items: unknown, deliveryId?: unknown, postcode = ""):
     lines,
     subtotalOre,
     shippingOre,
-    deliveryName: DELIVERY_CHOICE_OPEN ? delivery.name : undefined,
+    deliveryName: DELIVERY_CHOICE_OPEN || delivery.id !== STANDARD_DELIVERY.id ? delivery.name : undefined,
     totalOre: subtotalOre + shippingOre,
   };
 }

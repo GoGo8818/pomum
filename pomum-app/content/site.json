@@ -15,6 +15,15 @@
     "paymentsClosedMessage": "Bestilling åpner om noen dager. Send oss en e-post, så holder vi av varene til deg og gir beskjed så snart du kan betale.",
     "banner": "Sendes innen to arbeidsdager · gratis frakt over 750 kr",
     "vippsOpen": false,
+    "localDelivery": {
+      "active": true,
+      "name": "Vi kjører den hjem til deg",
+      "description": "Gratis på Oslo vest, innen to arbeidsdager.",
+      "priceKr": 0,
+      "postcodes": "0250-0287, 0350-0383, 0750-0791",
+      "textTitle": "Bor du på Oslo vest?",
+      "text": "Da kjører vi varene gratis hjem til deg, innen to arbeidsdager."
+    },
     "deliveryChoiceOpen": false,
     "extraDelivery": [
       {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCart } from "@/components/CartProvider";
 import { getProduct, formatKr } from "@/lib/products";
 import { ProductImage } from "@/components/ProductImage";
+import { LocalDelivery } from "@/components/LocalDelivery";
 import { Totals } from "@/components/OrderSummary";
 import { PAYMENTS_OPEN, VIPPS_OPEN } from "@/lib/config";
 
@@ -48,6 +49,7 @@ export default function CartPage() {
         );
       })}
       <Totals items={valid} />
+      <LocalDelivery />
       <Link href="/kasse" className="btn btn-block" style={{ marginTop: 24 }}>Gå til kassen</Link>
       <p className="center small muted" style={{ marginTop: 12 }}>{PAYMENTS_OPEN ? VIPPS_OPEN ? "Betal med Vipps, Klarna eller kort" : "Betal med Klarna, kort, Apple Pay eller Google Pay" : "Bestilling åpner snart – du kan reservere allerede nå"}</p>
     </div>

@@ -7,7 +7,7 @@ import { getProduct, formatKr } from "@/lib/products";
 import { Totals } from "@/components/OrderSummary";
 import { PAYMENTS_OPEN, VIPPS_OPEN, SITE, SHOP } from "@/lib/config";
 import { totalsFor } from "@/components/OrderSummary";
-import { DELIVERY_CHOICE_OPEN, STANDARD_DELIVERY, deliveryOptions } from "@/lib/delivery";
+import { DELIVERY_CHOICE_OPEN, defaultDelivery, deliveryOptions } from "@/lib/delivery";
 import { shippingFor } from "@/lib/order";
 import { track } from "@/lib/track";
 
@@ -21,10 +21,10 @@ export default function CheckoutPage() {
   const [busy, setBusy] = useState<"" | "vipps" | "kort" | "klarna">("");
   const [error, setError] = useState("");
   const [cancelled, setCancelled] = useState(false);
-  const [deliveryId, setDeliveryId] = useState(STANDARD_DELIVERY.id);
+  const [deliveryId, setDeliveryId] = useState("");
   const options = deliveryOptions(customer.postcode);
-  // Bytter kunden postnummer til et sted valget ikke dekker, går vi tilbake til standard.
-  const delivery = options.find((o) => o.id === deliveryId) ?? STANDARD_DELIVERY;
+  // Bytter kunden postnummer til et sted valget ikke dekker, går vi tilbake til forhåndsvalget.
+  const delivery = options.find((o) => o.id === deliveryId) ?? defaultDelivery(customer.postcode);
 
   useEffect(() => {
     setCancelled(new URLSearchParams(window.location.search).has("avbrutt"));
@@ -131,7 +131,7 @@ export default function CheckoutPage() {
             <label>Poststed<input type="text" autoComplete="address-level2" value={customer.city} onChange={update("city")} required /></label>
           </div>
 
-          {DELIVERY_CHOICE_OPEN && (
+          {(DELIVERY_CHOICE_OPEN || options.length > 1) && (
             <fieldset className="delivery">
               <legend>Leveringsmåte</legend>
               {/^\d{4}$/.test(customer.postcode) ? (

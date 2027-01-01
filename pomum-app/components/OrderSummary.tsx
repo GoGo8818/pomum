@@ -51,7 +51,7 @@ function describe(slugs: string[]): string {
 
 export function Totals({ items, delivery = STANDARD_DELIVERY }: { items: CartItem[]; delivery?: DeliveryOption }) {
   const { subtotal, shipping, total } = totalsFor(items, delivery);
-  const left = totalsFor(items).shipping === 0 ? 0 : FREE_SHIPPING_THRESHOLD_ORE - subtotal;
+  const left = shipping === 0 || totalsFor(items).shipping === 0 ? 0 : FREE_SHIPPING_THRESHOLD_ORE - subtotal;
   const { add, remove } = useCart();
   const suggestion = freeShippingSuggestion(items, left);
   // Ender kunden opp med ett av hvert produkt, er pakken billigere. Da foreslår vi den i stedet.
