@@ -54,9 +54,13 @@ export default async function RecipePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       {recipe.image && (
-        <div className="pdp-art">
+        <div className={recipe.imageSide ? "pdp-art recipe-pair" : "pdp-art"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={recipe.image} alt={recipe.name} className="recipe-photo" />
+          {recipe.imageSide && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={recipe.imageSide} alt="" className="recipe-photo" />
+          )}
         </div>
       )}
       <div>

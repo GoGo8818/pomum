@@ -133,7 +133,6 @@
         "0,25 g safran",
         "3 ss varmt vann",
         "50 g smør",
-        "1 fedd hvitløk",
         "2 dl matfløte",
         "Parmesan til å rive over",
         "Flaksalt og nykvernet pepper"
@@ -144,14 +143,15 @@
         "Støt safranen til fint pulver i en morter. Hell over det varme vannet, og la den trekke i 10 minutter.",
         "Kok eller stek potetene slik du liker dem best, til de er møre.",
         "Smelt smøret i en stekepanne på middels varme. Ha i potetene og halvparten av safranvannet, og la dem steke litt i safranen til de er gylne. Legg dem på et fat.",
-        "Senk varmen. Ha finhakket hvitløk i den samme pannen og rør i et halvt minutt. Hell i fløten og resten av safranvannet, og la sausen småkoke i 3–5 minutter til den tykner litt. Smak til med salt og pepper.",
+        "Senk varmen. Hell fløten og resten av safranvannet i den samme pannen, og la sausen småkoke i 3–5 minutter til den tykner litt. Smak til med salt og pepper.",
         "Hell sausen over potetene, og riv rikelig med parmesan på toppen. Server med en gang."
       ],
       "name": "Safranpoteter med parmesan",
       "slug": "safranpoteter-med-parmesan",
       "product": "safran",
       "tip": "Småpoteter med skall på er ekstra gode her. Passer til fisk, kylling og lam, eller helt alene. Inneholder melk.",
-      "image": "",
+      "image": "/bilder/pexels/29640883",
+      "imageSide": "/bilder/pexels/6287521",
       "short": "Gylne poteter stekt i safran, med en mild safransaus og parmesan på toppen.",
       "minutes": 40
     },

@@ -238,6 +238,8 @@ html { scroll-padding-top: 88px; }
 .recipe-card p { margin: 0; }
 .recipe-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .recipe-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.recipe-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.recipe-pair img, .recipe-card .recipe-pair img { aspect-ratio: 2 / 5; }
 .recipe-title { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 16px; }
 .recipe-heading { font-size: 1.6rem; margin: 32px 0 10px; }
 .recipe-ingredients { list-style: none; padding: 0; margin: 0; }
