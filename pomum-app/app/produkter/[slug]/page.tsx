@@ -38,6 +38,8 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound();
 
   const productRecipes = recipes.filter((r) => r.product === product.slug);
+  // Smakspakken foreslås på enkeltproduktene, ikke på sin egen side
+  const pack = product.freeShipping ? undefined : getProduct("smakspakken");
 
   const site = process.env.NEXT_PUBLIC_SITE_URL || "https://pomum.no";
   // Produktdata som søkemotorer og annonseverktøy (f.eks. Pejd) kan lese
@@ -76,6 +78,12 @@ export default async function ProductPage({ params }: Props) {
         <p style={{ marginTop: 20 }}>{product.short}</p>
 
         <AddToCart slug={product.slug} />
+
+        {pack && (
+          <p className="small" style={{ marginTop: 16 }}>
+            Vil du smake alle tre? <Link href={`/produkter/${pack.slug}`} style={{ textDecoration: "underline" }}>{pack.name}</Link> koster {formatKr(pack.priceOre)}, med fri frakt.
+          </p>
+        )}
 
         <div className="notice">
           Sendes fra oss innen to arbeidsdager, med en liten hilsen i esken.
