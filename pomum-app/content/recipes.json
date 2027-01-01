@@ -75,6 +75,33 @@
     },
     {
       "ingredients": [
+        "200 g marsipan",
+        "0,25 g safran (et kvart glass)",
+        "1–2 ts lunkent vann",
+        "100 g mørk sjokolade til å dyppe i, hvis du vil"
+      ],
+      "active": false,
+      "servings": 6,
+      "steps": [
+        "Støt safranen til fint pulver i en morter.",
+        "Hell over det lunkne vannet, og la safranen trekke i 10 minutter. Da slipper den fargen.",
+        "Skjær marsipanen i terninger. Kjør den sammen med safranvannet i en hurtigmikser til marsipanen er jevnt gul. Du kan også kna den for hånd.",
+        "Blir marsipanen for myk, legg den i kjøleskapet i en halvtime. Trill den til små kuler.",
+        "Smelt sjokoladen forsiktig over vannbad. Dypp kulene halvveis eller helt, og la dem stivne på bakepapir."
+      ],
+      "name": "Gul marsipan med safran",
+      "slug": "gul-marsipan-med-safran",
+      "product": "safran",
+      "gallery": [
+        "/bilder/gul-marsipan-ingredienser.jpg"
+      ],
+      "tip": "Fin til både påske og jul. Oppbevar kulene i en tett boks i kjøleskapet. Inneholder mandler. Sjokoladen kan inneholde melk og soya, så sjekk pakken.",
+      "image": "/bilder/gul-marsipan-kuler.jpg",
+      "short": "Marsipan farget helt naturlig med safran. Trill den til små kuler, og dypp dem i mørk sjokolade hvis du vil.",
+      "minutes": 30
+    },
+    {
+      "ingredients": [
         "75 g ruccola",
         "Granateplesaus etter smak, ca. 2 ss",
         "½ dl granateplekjerner",
