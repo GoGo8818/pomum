@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SHOP, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
+import { SHOP, VIPPS_OPEN, SHIPPING_ORE, FREE_SHIPPING_THRESHOLD_ORE } from "@/lib/config";
 import { DELIVERY_CHOICE_OPEN } from "@/lib/delivery";
 import { formatKr } from "@/lib/products";
 
@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <div className="wrap page prose">
       <h1>Salgsvilkår</h1>
-      <p className="muted small">Sist oppdatert: oktober 2026</p>
+      <p className="muted small">Sist oppdatert: januar 2027</p>
 
       <h2>1. Avtalen</h2>
       <p>
@@ -40,7 +40,7 @@ export default function TermsPage() {
 
       <h2>5. Betaling</h2>
       <p>
-        Ved betaling med Vipps reserveres beløpet ved bestilling og trekkes når varen sendes. Ved betaling med kort,
+        {VIPPS_OPEN && "Ved betaling med Vipps reserveres beløpet ved bestilling og trekkes når varen sendes. "}Ved betaling med kort,
         Apple Pay eller Google Pay belastes beløpet ved bestilling. Ved kansellering eller manglende levering
         refunderes hele beløpet.
       </p>
@@ -83,7 +83,7 @@ export default function TermsPage() {
       <p>
         Klager rettes til selger innen rimelig tid. Partene skal forsøke å løse tvister i minnelighet. Lykkes ikke
         dette, kan kjøper kontakte{" "}
-        <a href="https://www.forbrukerradet.no" target="_blank" rel="noreferrer">Forbrukerrådet</a> for mekling.
+        <a href="https://www.forbrukertilsynet.no" target="_blank" rel="noreferrer">Forbrukertilsynet</a> for mekling.
       </p>
     </div>
   );

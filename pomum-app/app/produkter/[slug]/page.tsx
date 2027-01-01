@@ -72,7 +72,7 @@ export default async function ProductPage({ params }: Props) {
         <h1 style={{ marginTop: 16 }}>{product.name}</h1>
         <p className="muted" style={{ margin: 0 }}>{product.tagline} · {product.size}</p>
         <p className="pdp-price">{formatKr(product.priceOre)}</p>
-        <p className="muted small">{VAT_REGISTERED ? "Inkl. 15 % mva. " : ""}Gratis frakt {DELIVERY_CHOICE_OPEN && "i postkassen "}over {formatKr(FREE_SHIPPING_THRESHOLD_ORE)}.</p>
+        <p className="muted small">{VAT_REGISTERED ? "Inkl. 15 % mva. " : ""}{product.freeShipping ? "Fri frakt." : <>Frakt {formatKr(SHIPPING_ORE)}. Gratis {DELIVERY_CHOICE_OPEN && "i postkassen "}fra {formatKr(FREE_SHIPPING_THRESHOLD_ORE)}.</>}</p>
         <p style={{ marginTop: 20 }}>{product.short}</p>
 
         <AddToCart slug={product.slug} />
@@ -132,7 +132,7 @@ export default async function ProductPage({ params }: Props) {
           <details>
             <summary>Frakt og retur</summary>
             <p>
-              Frakt koster {formatKr(SHIPPING_ORE)}, og er gratis når du handler for {formatKr(FREE_SHIPPING_THRESHOLD_ORE)} eller mer. Uåpnede varer med ubrutt forsegling kan returneres
+              {product.freeShipping ? "Frakten er gratis." : <>Frakt koster {formatKr(SHIPPING_ORE)}, og er gratis når du handler for {formatKr(FREE_SHIPPING_THRESHOLD_ORE)} eller mer.</>} Uåpnede varer med ubrutt forsegling kan returneres
               innen 14 dager etter at du har mottatt dem. Du betaler selv returfrakten. Åpnede varer tas ikke i retur.{" "}
               <Link href="/frakt-og-retur">Les mer</Link>.
             </p>

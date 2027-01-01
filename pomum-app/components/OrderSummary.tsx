@@ -52,11 +52,29 @@ function describe(slugs: string[]): string {
 export function Totals({ items, delivery = STANDARD_DELIVERY }: { items: CartItem[]; delivery?: DeliveryOption }) {
   const { subtotal, shipping, total } = totalsFor(items, delivery);
   const left = totalsFor(items).shipping === 0 ? 0 : FREE_SHIPPING_THRESHOLD_ORE - subtotal;
-  const { add } = useCart();
+  const { add, remove } = useCart();
   const suggestion = freeShippingSuggestion(items, left);
+  // Ender kunden opp med ett av hvert produkt, er pakken billigere. Da foreslår vi den i stedet.
+  const bundle = products.find((p) => p.bundle);
+  const singles = products.filter((p) => !p.bundle);
+  const wouldHave = [...items.map((i) => i.slug), ...suggestion];
+  const offerBundle = !!bundle && items.length > 0 && items.every((i) => i.qty === 1 && !getProduct(i.slug)?.bundle)
+    && wouldHave.length === singles.length && singles.every((p) => wouldHave.includes(p.slug));
+  const swapToBundle = () => {
+    items.forEach((i) => remove(i.slug));
+    add(bundle!.slug);
+  };
   return (
     <div className="totals">
-      {left > 0 ? (
+      {offerBundle && (
+        <div style={{ display: "block" }}>
+          <span className="small">
+            {bundle!.name} gir deg alle tre for {formatKr(bundle!.priceOre)}, med fri frakt.{" "}
+            <button type="button" className="link-button small" onClick={swapToBundle}>Bytt til {bundle!.name}</button>
+          </span>
+        </div>
+      )}
+      {left > 0 && offerBundle ? null : left > 0 ? (
         <div style={{ display: "block" }}>
           <span className="small">
             {suggestion.length > 0

@@ -133,21 +133,21 @@
       ]
     },
     {
-      "active": false,
+      "active": true,
       "name": "Smakspakken",
       "slug": "smakspakken",
-      "price": 699,
+      "price": 750,
       "size": "3 glass",
       "tagline": "Alle tre, med fri frakt.",
       "illustration": "saffron",
-      "image": "/bilder/smakspakken.jpg",
+      "image": "/bilder/smakspakken-tre.jpg",
       "gallery": [
         "/bilder/safran-glass.jpg",
         "/bilder/granateplesaus-glass.jpg",
         "/bilder/pistasjsmor-glass.jpg"
       ],
-      "short": "Safran, granateplesaus og pistasjsmør i én pakke. Alt du trenger for å gi hverdagsmaten et løft, til en bedre pris og med fri frakt.",
-      "description": "Smakspakken er den enkleste måten å bli kjent med Pomum på. Du får ett glass av hver: safran 1 g, granateplesaus 215 g og pistasjsmør 215 g.\n\nKjøpt hver for seg koster de 777 kr. I pakken betaler du 699 kr, og frakten er gratis.",
+      "short": "Safran, granateplesaus og pistasjsmør i én pakke, med fri frakt.",
+      "description": "Smakspakken er den enkleste måten å bli kjent med Pomum på. Du får ett glass av hver: safran 1 g, granateplesaus 215 g og pistasjsmør 215 g.\n\nKjøpt hver for seg koster de 777 kr. I pakken betaler du 750 kr, og frakten er gratis.",
       "ingredients": "Safran: 100 % safran (Crocus sativus), hele tråder. Granateplesaus: granateplejuice, kokt og redusert. Pistasjsmør: 100 % pistasjnøtter.",
       "allergens": "Pistasjsmøret inneholder pistasjnøtter. Kan inneholde spor av peanøtter, sesam og gluten.",
       "origin": "Safran og granateplesaus: Iran. Pistasjsmør: Frankrike (pistasjnøtter fra Iran).",
