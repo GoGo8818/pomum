@@ -78,7 +78,7 @@
         "200 g marsipan",
         "0,25 g safran (et kvart glass)",
         "1–2 ts lunkent vann",
-        "100 g mørk sjokolade til å dyppe i, hvis du vil"
+        "Mørk sjokolade til å dyppe i, hvis du vil"
       ],
       "active": true,
       "servings": 6,
@@ -126,6 +126,34 @@
       "image": "/bilder/ruccolasalat-ovenfra.jpg",
       "short": "Fem ingredienser og fem minutter. God ved siden av biff eller kylling, eller helt alene.",
       "minutes": 5
+    },
+    {
+      "ingredients": [
+        "800 g poteter",
+        "0,25 g safran (et kvart glass)",
+        "3 ss varmt vann",
+        "50 g smør",
+        "1 fedd hvitløk",
+        "2 dl matfløte",
+        "Parmesan til å rive over",
+        "Flaksalt og nykvernet pepper"
+      ],
+      "active": true,
+      "servings": 4,
+      "steps": [
+        "Støt safranen til fint pulver i en morter. Hell over det varme vannet, og la den trekke i 10 minutter.",
+        "Kok eller stek potetene slik du liker dem best, til de er møre.",
+        "Smelt smøret i en stekepanne på middels varme. Ha i potetene og halvparten av safranvannet, og la dem steke litt i safranen til de er gylne. Legg dem på et fat.",
+        "Senk varmen. Ha finhakket hvitløk i den samme pannen og rør i et halvt minutt. Hell i fløten og resten av safranvannet, og la sausen småkoke i 3–5 minutter til den tykner litt. Smak til med salt og pepper.",
+        "Hell sausen over potetene, og riv rikelig med parmesan på toppen. Server med en gang."
+      ],
+      "name": "Safranpoteter med parmesan",
+      "slug": "safranpoteter-med-parmesan",
+      "product": "safran",
+      "tip": "Småpoteter med skall på er ekstra gode her. Passer til fisk, kylling og lam, eller helt alene. Inneholder melk.",
+      "image": "",
+      "short": "Gylne poteter stekt i safran, med en mild safransaus og parmesan på toppen.",
+      "minutes": 40
     },
     {
       "ingredients": [
