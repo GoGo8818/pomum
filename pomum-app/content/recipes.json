@@ -4,6 +4,42 @@
   "recipes": [
     {
       "ingredients": [
+        "1 klype safran",
+        "1 ts sukker",
+        "3 dl melk, eller havremelk",
+        "2 dl havregryn",
+        "1 ss honning",
+        "½ vaniljestang, eller 1 ts vaniljesukker",
+        "½ ts kardemomme",
+        "1 klype salt",
+        "Til den ene skålen: granateplesaus, bringebær, granateplekjerner og valnøtter",
+        "Til den andre skålen: pistasjsmør, blåbær og hakkede pistasjnøtter",
+        "Til begge: banan og litt honning"
+      ],
+      "active": true,
+      "servings": 2,
+      "steps": [
+        "Knus safran og sukker i en morter. Varm melken til den er lunken, hell den over safranen, og la den stå i ti minutter.",
+        "Rør inn honning, frøene fra vaniljestangen, kardemomme og salt.",
+        "Bland med havregryn i et glass med lokk. Sett det i kjøleskapet over natta.",
+        "Rør om, og fordel grøten i to skåler.",
+        "Topp den ene med granateplesaus, bringebær, granateplekjerner og valnøtter, og den andre med pistasjsmør, blåbær og pistasjnøtter. Ha over banan og litt honning."
+      ],
+      "name": "Kjøleskapsgrøt med safran",
+      "slug": "kjoleskapsgrot-med-safran",
+      "product": "safran",
+      "gallery": [
+        "/bilder/kjoleskapsgrot-safran-pistasjsmor.jpg",
+        "/bilder/kjoleskapsgrot-safran-morter.jpg",
+        "/bilder/kjoleskapsgrot-safran-melk.jpg"
+      ],
+      "tip": "Safran kan være litt besk, så smak til med honning. Ble grøten for tykk, rør inn en skvett melk. Inneholder melk, gluten og nøtter. Pistasjsmøret kan ha spor av peanøtter og sesam. Honning passer ikke for barn under ett år.",
+      "image": "/bilder/kjoleskapsgrot-safran-granateplesaus.jpg",
+      "short": "Lag den i kveld, spis den i morgen. Safranen gir grøten farge og en varm smak, og toppingen velger du selv.",
+      "minutes": 15
+    },
+    {
+      "ingredients": [
         "1 klype safran (ca. ¼ ts)",
         "2 ss varmt vann, eller en isbit",
         "3,5 dl melk, mandelmelk eller havremelk",
