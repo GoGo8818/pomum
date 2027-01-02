@@ -6,6 +6,7 @@ import { getProduct, formatKr } from "@/lib/products";
 import { ProductImage } from "@/components/ProductImage";
 import { LocalDelivery } from "@/components/LocalDelivery";
 import { Totals } from "@/components/OrderSummary";
+import { CartTips, FreeShippingBar } from "@/components/CartTips";
 import { PAYMENTS_OPEN, VIPPS_OPEN } from "@/lib/config";
 
 export default function CartPage() {
@@ -48,10 +49,15 @@ export default function CartPage() {
           </div>
         );
       })}
-      <Totals items={valid} />
+      <FreeShippingBar items={valid} />
+      <Totals items={valid} tips={false} />
       <LocalDelivery />
-      <Link href="/kasse" className="btn btn-block" style={{ marginTop: 24 }}>Gå til kassen</Link>
+      <div className="cart-actions">
+        <Link href="/kasse" className="btn btn-block">Gå til kassen</Link>
+        <Link href="/produkter" className="btn btn-block btn-ghost">Fortsett å handle</Link>
+      </div>
       <p className="center small muted" style={{ marginTop: 12 }}>{PAYMENTS_OPEN ? VIPPS_OPEN ? "Betal med Vipps, Klarna eller kort" : "Betal med Klarna, kort, Apple Pay eller Google Pay" : "Bestilling åpner snart – du kan reservere allerede nå"}</p>
+      <CartTips items={valid} />
     </div>
   );
 }

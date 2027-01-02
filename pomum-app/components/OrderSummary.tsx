@@ -49,7 +49,8 @@ function describe(slugs: string[]): string {
   return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} og ${parts[parts.length - 1]}` : parts[0];
 }
 
-export function Totals({ items, delivery = STANDARD_DELIVERY }: { items: CartItem[]; delivery?: DeliveryOption }) {
+/** `tips={false}` brukes i handlekurven, der fraktlinjen og forslagene har egne felt. */
+export function Totals({ items, delivery = STANDARD_DELIVERY, tips = true }: { items: CartItem[]; delivery?: DeliveryOption; tips?: boolean }) {
   const { subtotal, shipping, total } = totalsFor(items, delivery);
   const left = shipping === 0 || totalsFor(items).shipping === 0 ? 0 : FREE_SHIPPING_THRESHOLD_ORE - subtotal;
   const { add, remove } = useCart();
@@ -66,7 +67,7 @@ export function Totals({ items, delivery = STANDARD_DELIVERY }: { items: CartIte
   };
   return (
     <div className="totals">
-      {offerBundle && (
+      {tips && offerBundle && (
         <div style={{ display: "block" }}>
           <span className="small">
             {bundle!.name} gir deg alle tre for {formatKr(bundle!.priceOre)}, med fri frakt.{" "}
@@ -74,7 +75,7 @@ export function Totals({ items, delivery = STANDARD_DELIVERY }: { items: CartIte
           </span>
         </div>
       )}
-      {left > 0 && offerBundle ? null : left > 0 ? (
+      {!tips || (left > 0 && offerBundle) ? null : left > 0 ? (
         <div style={{ display: "block" }}>
           <span className="small">
             {suggestion.length > 0

@@ -259,3 +259,15 @@ html { scroll-padding-top: 88px; }
 .recipe-arrows { display: flex; gap: 10px; margin-top: 24px; }
 .recipe-arrows button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid currentColor; background: none; color: inherit; font: inherit; cursor: pointer; }
 .recipe-arrows button:disabled { opacity: .3; cursor: default; }
+
+/* Handlekurv: fraktlinje, knapper og forslag */
+.ship-bar { margin: 24px 0 8px; }
+.ship-bar p { margin: 0 0 8px; font-size: 15px; }
+.ship-bar strong { font-weight: 500; }
+.cart-actions { display: grid; gap: 10px; margin-top: 24px; }
+.cart-tips { margin-top: 48px; }
+.cart-tips h2 { margin-bottom: 8px; }
+.cart-tip { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line, #d9cbb3); }
+.cart-tip a { text-decoration: none; font-weight: 500; }
+.cart-tip .btn { white-space: nowrap; }
+.cart-tip .product-art { border-radius: 10px; }
