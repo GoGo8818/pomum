@@ -4,10 +4,10 @@
   "recipes": [
     {
       "ingredients": [
-        "1 klype safran",
+        "5–10 safrantråder, etter smak",
         "1 ts sukker",
-        "3 dl melk, eller havremelk",
-        "2 dl havregryn",
+        "2 dl melk, eller havremelk",
+        "2 dl lettkokte havregryn",
         "1 ss honning",
         "½ vaniljestang, eller 1 ts vaniljesukker",
         "½ ts kardemomme",
@@ -22,20 +22,20 @@
         "Knus safran og sukker i en morter. Varm melken til den er lunken, hell den over safranen, og la den stå i ti minutter.",
         "Rør inn honning, frøene fra vaniljestangen, kardemomme og salt.",
         "Bland med havregryn i et glass med lokk. Sett det i kjøleskapet over natta.",
-        "Rør om, og fordel grøten i to skåler.",
+        "Rør om, spe med litt melk hvis grøten er for tykk, og fordel den i to skåler.",
         "Topp den ene med granateplesaus, bringebær, granateplekjerner og valnøtter, og den andre med pistasjsmør, blåbær og pistasjnøtter. Ha over banan og litt honning."
       ],
       "name": "Kjøleskapsgrøt med safran",
       "slug": "kjoleskapsgrot-med-safran",
       "product": "safran",
       "gallery": [
-        "/bilder/kjoleskapsgrot-safran-granateplesaus.jpg",
-        "/bilder/kjoleskapsgrot-safran-pistasjsmor.jpg",
+        "/bilder/kjoleskapsgrot-safran-granateplesaus-2.jpg",
+        "/bilder/kjoleskapsgrot-safran-pistasjsmor-2.jpg",
         "/bilder/kjoleskapsgrot-safran-morter.jpg",
         "/bilder/kjoleskapsgrot-safran-melk.jpg"
       ],
-      "tip": "Safran kan være litt besk, så smak til med honning. Ble grøten for tykk, rør inn en skvett melk. Inneholder melk, gluten og nøtter. Pistasjsmøret kan ha spor av peanøtter og sesam. Honning passer ikke for barn under ett år.",
-      "image": "/bilder/kjoleskapsgrot-safran-begge.jpg",
+      "tip": "Safran kan være litt besk, så smak til med honning. Liker du mild safransmak, holder det med fem tråder. Inneholder melk, gluten og nøtter. Pistasjsmøret kan ha spor av peanøtter og sesam. Honning passer ikke for barn under ett år.",
+      "image": "/bilder/kjoleskapsgrot-safran-begge-2.jpg",
       "short": "Aldri mer kjedelig grøt. Lag den i kveld, og unn deg det lille ekstra i morgen: safran i grøten, og granateplesaus eller pistasjsmør på toppen.",
       "minutes": 15
     },
